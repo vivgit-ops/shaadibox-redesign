@@ -1,918 +1,1295 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShaadiBox — Handcrafted Wedding Essentials</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8f3ec;
-      --bg-card: #ffffff;
-      --maroon: #6e1423;
-      --maroon-dark: #4e0d18;
-      --gold: #c8a253;
-      --gold-soft: #e6d3a7;
-      --text: #1f1617;
-      --muted: #6e5f5d;
-      --border: rgba(110, 20, 35, 0.12);
-      --shadow: 0 14px 34px rgba(31, 22, 23, 0.08);
-      --radius: 18px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ShaadiBox - Handcrafted wedding decor, platters, brooches, favours and accessories. Customizable pieces for Haldi, Mehndi, Engagement and more. Order in one tap on WhatsApp.">
+<title>ShaadiBox — Handcrafted Wedding Decor &amp; Favours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236E1423'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ivory: #FAF6EF;
+  --cream: #F3ECDF;
+  --ink: #241512;
+  --ink-soft: #4A2C25;
+  --maroon: #6E1423;
+  --maroon-deep: #4A0D18;
+  --maroon-light: #8E2337;
+  --gold: #C6A15B;
+  --gold-bright: #D4AF37;
+  --gold-soft: #E5CFA3;
+  --rose: #B76E79;
+  --line: rgba(110,20,35,.12);
+  --shadow: 0 20px 60px -20px rgba(74,13,24,.25);
+  --shadow-sm: 0 8px 24px -8px rgba(74,13,24,.15);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --maxw: 1200px;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: 'Jost', system-ui, -apple-system, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--gold); color: var(--maroon-deep); }
+h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+input, select { font: inherit; }
+.container { width: min(92vw, var(--maxw)); margin: 0 auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* Top Bar */
+.topbar { background: var(--maroon-deep); color: var(--gold-soft); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; overflow: hidden; }
+.topbar-track { display: flex; white-space: nowrap; animation: marquee 30s linear infinite; }
+.topbar-track:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.topbar-item { padding: 10px 28px; border-right: 1px solid rgba(212,175,55,.2); }
 
-    html, body {
-      max-width: 100vw;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
-    }
+/* Header */
+header { position: sticky; top: 0; z-index: 50; background: rgba(250,246,239,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
+.brand { display: flex; align-items: baseline; gap: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+.brand em { font-style: italic; font-weight: 500; color: var(--gold); }
+nav ul { display: flex; gap: 28px; list-style: none; }
+nav a { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); transition: color .2s; position: relative; }
+nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width .3s; }
+nav a:hover { color: var(--maroon); }
+nav a:hover::after { width: 100%; }
+.nav-cta { display: flex; align-items: center; gap: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: .4px; transition: transform .25s, box-shadow .25s, background .25s; white-space: nowrap; }
+.btn-solid { background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); color: var(--ivory); box-shadow: 0 14px 30px -12px rgba(110,20,35,.5); }
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -16px rgba(110,20,35,.6); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #D8B45C); color: var(--maroon-deep); box-shadow: 0 14px 30px -12px rgba(198,161,91,.5); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -16px rgba(198,161,91,.6); }
+.btn-ghost { border: 1.5px solid rgba(110,20,35,.35); color: var(--maroon); background: transparent; }
+.btn-ghost:hover { background: rgba(110,20,35,.08); }
+.btn-sm { padding: 10px 18px; font-size: 13px; }
+.btn-wa { background: #1FA855; color: #fff; }
+.btn-wa:hover { background: #188742; }
+.icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.icon-sm { width: 16px; height: 16px; }
 
-    /* Top Announcement Bar */
-    .topbar {
-      background: var(--maroon-dark);
-      color: #f6e7cb;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 9px 16px;
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
-    }
-    .topbar::-webkit-scrollbar { display: none; }
-    .topbar span { display: inline-flex; align-items: center; gap: 6px; }
+/* Hero */
+.hero { padding: 90px 0 60px; }
+.hero .container { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+.hero-kicker::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+h1 { font-size: clamp(42px, 5.5vw, 64px); line-height: 1.05; font-weight: 600; letter-spacing: -1.5px; }
+h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+.hero-sub { margin-top: 18px; font-size: 17px; color: var(--ink-soft); max-width: 480px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line); }
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+.hero-visual { position: relative; height: 560px; }
+.frame { position: absolute; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.frame:hover img { transform: scale(1.04); }
+.f1 { width: 300px; height: 380px; top: 0; right: 60px; transform: rotate(3deg); z-index: 2; }
+.f2 { width: 260px; height: 320px; bottom: 30px; left: 0; transform: rotate(-4deg); z-index: 1; }
+.f3 { width: 220px; height: 280px; bottom: 0; right: 0; transform: rotate(6deg); z-index: 1; }
+.ring { position: absolute; border: 2px solid var(--gold); border-radius: 50%; opacity: .4; pointer-events: none; }
+.ring-1 { width: 420px; height: 420px; top: -40px; left: 40px; }
+.ring-2 { width: 280px; height: 280px; bottom: -60px; right: -60px; border-style: dashed; border-width: 1px; opacity: .3; }
+.badge-float { position: absolute; bottom: 60px; right: 80px; background: #fff; padding: 16px 22px; border-radius: var(--radius-sm); box-shadow: var(--shadow); text-align: center; z-index: 3; }
+.badge-float .num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--maroon); }
+.badge-float .txt { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); }
 
-    /* Navigation Bar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(248, 243, 236, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .brand em {
-      font-style: italic;
-      font-weight: 600;
-      color: var(--gold);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--maroon); }
+/* Sections */
+.section { padding: 80px 0; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+.kicker::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.section-header h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 600; letter-spacing: -1px; }
+.section-header p { margin-top: 12px; color: var(--ink-soft); max-width: 560px; margin-left: auto; margin-right: auto; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-maroon { background: var(--maroon); color: #fff; }
-    .btn-gold { background: var(--gold); color: #1f1617; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
+/* Collections Editorial */
+.collections-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+@media (max-width: 1024px) { .collections-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .collections-grid { grid-template-columns: 1fr; } }
+.col-card { position: relative; height: 320px; border-radius: 20px; overflow: hidden; cursor: pointer; background-size: cover; background-position: center; }
+.col-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.col-card:hover img { transform: scale(1.06); }
+.col-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--maroon-deep) 100%); z-index: 1; }
+.col-card-content { position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 2; }
+.col-card h3 { font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -.5px; }
+.col-card .cnt { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); margin-top: 4px; }
 
-    /* Hero Section */
-    .hero {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 48px 24px 64px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 48px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
-    }
-    .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.6rem, 5vw, 4.4rem);
-      font-weight: 700;
-      line-height: 1.06;
-      margin-bottom: 18px;
-    }
-    .hero h1 em {
-      display: block;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--gold);
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 500px;
-      margin-bottom: 26px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 140px));
-      gap: 18px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .stat-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-    .stat-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+/* Toolbar */
+.toolbar { margin-bottom: 32px; }
+.toolbar-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 16px; }
+.search-wrap { flex: 1; min-width: 220px; position: relative; }
+.search-wrap input { width: 100%; padding: 14px 18px 14px 48px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+.search-wrap input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(198,161,91,.15); }
+.search-wrap .icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+.sort-wrap select { padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; color: var(--ink); cursor: pointer; min-width: 180px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A2C25' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 42px; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; background: #fff; color: var(--ink-soft); transition: all .2s; white-space: nowrap; cursor: pointer; }
+.pill:hover { border-color: var(--gold); color: var(--maroon); }
+.pill.active { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+.pill .cnt { margin-left: 6px; font-size: 11px; font-weight: 600; opacity: .8; }
+.results-count { font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
 
-    /* Hero Collage */
-    .hero-collage {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      height: 440px;
-      margin: 0 auto;
-    }
-    .collage-ring {
-      position: absolute;
-      inset: 10px;
-      border: 1px solid var(--gold-soft);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .c-card {
-      position: absolute;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 4px solid #fff;
-      background: #fff;
-    }
-    .c-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .c-main {
-      width: 240px;
-      height: 290px;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-42%) rotate(3deg);
-      z-index: 3;
-    }
-    .c-left {
-      width: 175px;
-      height: 215px;
-      bottom: 18px;
-      left: 10px;
-      transform: rotate(-6deg);
-      z-index: 2;
-    }
-    .c-right {
-      width: 165px;
-      height: 200px;
-      bottom: 12px;
-      right: 12px;
-      transform: rotate(5deg);
-      z-index: 4;
-    }
-    .rating-badge {
-      position: absolute;
-      bottom: 42px;
-      right: 24px;
-      z-index: 5;
-      background: #fff;
-      padding: 12px 18px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .rating-badge strong {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      color: var(--maroon);
-      line-height: 1;
-    }
-    .rating-badge span {
-      font-size: 0.62rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+/* Product Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px; padding: 40px 0 90px; }
+.card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform .3s, box-shadow .3s, border-color .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(198,161,91,.3); }
+.card-media { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(135deg, var(--cream), var(--ivory)); overflow: hidden; }
+.card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease, transform .8s ease; }
+.card-media img:first-child { z-index: 2; }
+.card-media img:last-child { opacity: 0; z-index: 1; }
+.card:hover .card-media.has-alt img:first-child { opacity: 0; transform: scale(1.05); }
+.card:hover .card-media.has-alt img:last-child { opacity: 1; }
+.card-media img.broken { display: none; }
+.card-badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+.badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+.badge-sale { background: linear-gradient(135deg, var(--gold), #D8B45C); color: var(--maroon-deep); }
+.badge-out { background: var(--ink); color: var(--ivory); }
+.quick-view { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%) translateY(10px); opacity: 0; transition: opacity .2s, transform .2s; z-index: 3; pointer-events: none; }
+.card:hover .quick-view { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.quick-view button { padding: 10px 18px; background: #fff; color: var(--maroon); border-radius: 999px; font-weight: 600; font-size: 12px; box-shadow: var(--shadow-sm); white-space: nowrap; }
+.card-body { padding: 16px; }
+.card-cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+.card-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; letter-spacing: -.5px; margin-bottom: 8px; }
+.card-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 18px; font-weight: 700; color: var(--maroon); }
+.price.regular { font-size: 13px; font-weight: 400; color: var(--ink-soft); text-decoration: line-through; }
+.wa-mini { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; background: #1FA855; color: #fff; display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
+.wa-mini:hover { transform: scale(1.1); background: #188742; }
+.wa-mini .icon { width: 18px; height: 18px; }
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 20px; }
+.empty-state h3 { font-size: 24px; margin-bottom: 8px; }
+.empty-state p { color: var(--ink-soft); margin-bottom: 20px; }
 
-    /* Sections */
-    .section {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 56px 24px;
-    }
-    .section-head {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 36px;
-    }
-    .section-head h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 10px;
-    }
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+/* Features */
+.features { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+@media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
+.feature { text-align: center; padding: 24px; }
+.feature-icon { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); color: var(--ivory); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.feature h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.feature p { font-size: 14px; color: var(--ink-soft); }
 
-    /* Curated Collections Grid */
-    .collections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 20px;
-    }
-    .col-card {
-      position: relative;
-      height: 260px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      background: #e9dfd1;
-    }
-    .col-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-    .col-card:hover img { transform: scale(1.05); }
-    .col-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(25, 12, 14, 0.8), transparent 60%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px;
-      color: #fff;
-    }
-    .col-overlay h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
-    }
-    .col-overlay span {
-      font-size: 0.75rem;
-      opacity: 0.85;
-    }
+/* CTA Banner */
+.cta-banner { margin: 90px auto; padding: 70px 40px; max-width: 800px; text-align: center; background: var(--maroon-deep); border-radius: 28px; position: relative; overflow: hidden; }
+.cta-banner::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(212,175,55,.12) 0%, transparent 70%); pointer-events: none; }
+.cta-banner h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; color: var(--ivory); margin-bottom: 12px; position: relative; z-index: 1; }
+.cta-banner p { color: var(--gold-soft); margin-bottom: 28px; position: relative; z-index: 1; }
+.cta-banner .btn-gold { position: relative; z-index: 1; }
 
-    /* Catalogue Controls & Filter Pills */
-    .catalog-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .search-box {
-      flex: 1 1 260px;
-      display: flex;
-      gap: 10px;
-    }
-    .search-box input, .sort-select {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .pill {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .pill.active, .pill:hover {
-      background: var(--maroon);
-      color: #fff;
-      border-color: var(--maroon);
-    }
-    .result-count {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+/* Footer */
+footer { background: var(--maroon-deep); color: var(--ivory); padding: 60px 0 24px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand .brand { color: var(--ivory); }
+.footer-brand .brand em { color: var(--gold); }
+.footer-brand p { margin-top: 16px; color: var(--gold-soft); font-size: 14px; max-width: 280px; }
+.footer-col h4 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { color: rgba(250,246,239,.7); font-size: 14px; transition: color .2s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom { padding-top: 24px; border-top: 1px solid rgba(212,175,55,.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; color: rgba(250,246,239,.5); user-select: none; }
 
-    /* Product Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 22px;
-    }
-    .product-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s;
-    }
-    .product-card:hover { transform: translateY(-3px); }
-    .product-thumb {
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      background: #f2ebe1;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .product-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .product-body {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-    .product-cat {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .product-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .product-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .product-price {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--maroon);
-    }
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(20,8,10,.55); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 24px; max-width: 880px; width: 100%; max-height: 90vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; position: relative; animation: modalIn .35s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(.96) translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 768px) { .modal { grid-template-columns: 1fr; max-height: 95vh; } }
+.modal-media { position: relative; background: var(--cream); }
+.modal-media img { width: 100%; height: 100%; object-fit: cover; }
+.modal-thumbs { display: flex; gap: 8px; padding: 12px; overflow-x: auto; }
+.modal-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: .6; border: 2px solid transparent; transition: .2s; }
+.modal-thumbs img.active, .modal-thumbs img:hover { opacity: 1; border-color: var(--gold); }
+.modal-body { padding: 32px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+.modal-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; z-index: 1; transition: background .2s; }
+.modal-close:hover { background: #fff; }
+.modal-cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+.modal-name { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; letter-spacing: -1px; margin-bottom: 12px; }
+.modal-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.modal-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 24px; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.modal-actions .btn { flex: 1; min-width: 140px; justify-content: center; }
 
-    /* Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 12, 14, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: var(--radius);
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.9);
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .modal-img {
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      object-fit: cover;
-    }
-    .modal-info {
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+/* Reveal Animations */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.stagger > * { opacity: 0; transform: translateY(20px); animation: cardIn .6s ease forwards; }
+@keyframes cardIn { to { opacity: 1; transform: none; } }
 
-    /* Footer */
-    footer {
-      background: #1a1112;
-      color: #e9dfd1;
-      padding: 48px 24px 32px;
-      margin-top: 48px;
-    }
-    .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .footer-cats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      list-style: none;
-      margin-top: 10px;
-    }
-    .footer-cats a {
-      color: #c9b9b5;
-      text-decoration: none;
-      font-size: 0.85rem;
-    }
-
-    /* Mobile Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .topbar {
-        justify-content: flex-start;
-        padding: 8px 12px;
-        gap: 18px;
-      }
-      .nav-inner {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-        gap: 8px;
-      }
-      .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-around;
-        gap: 10px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border);
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-      .nav-links a { font-size: 0.72rem; }
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 24px 16px 36px;
-        gap: 24px;
-      }
-      .hero-actions .btn {
-        flex: 1 1 auto;
-      }
-      .hero-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-      }
-      .hero-collage {
-        max-width: 330px;
-        height: 340px;
-        transform: scale(0.88);
-        transform-origin: top center;
-      }
-      .section { padding: 36px 16px; }
-      .collections-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .col-card { height: 190px; }
-      .filter-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-      .filter-pills::-webkit-scrollbar { display: none; }
-      .pill { flex: 0 0 auto; white-space: nowrap; }
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .product-body { padding: 10px 12px 12px; }
-      .product-title { font-size: 1rem; }
-      .modal-card { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 380px) {
-      .product-grid, .collections-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .topbar-track, .frame img, .col-card img, .card-media img, .modal, .reveal, .stagger > * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal, .stagger > * { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <body>
+<noscript><div style="padding:40px;text-align:center;background:#fff;color:#241512;font-family:sans-serif">Please enable JavaScript to experience ShaadiBox.</div></noscript>
 
-  <div class="topbar">
-    <span>✦ PAN-INDIA DELIVERY</span>
-    <span>✦ 6-10 DAYS MAKING TIME</span>
-    <span>✦ ORDER IN ONE TAP ON WHATSAPP</span>
-    <span>✦ HANDCRAFTED WITH LOVE</span>
-    <span>✦ CUSTOMIZABLE NAMES &amp; COLOURS</span>
+<div class="topbar" aria-hidden="true">
+  <div class="topbar-track">
+    <span class="topbar-item">✦ Handcrafted with love</span>
+    <span class="topbar-item">✦ Customizable names &amp; colours</span>
+    <span class="topbar-item">✦ Pan-India delivery</span>
+    <span class="topbar-item">✦ 6-10 days making time</span>
+    <span class="topbar-item">✦ Order in one tap on WhatsApp</span>
+    <span class="topbar-item">✦ Handcrafted with love</span>
+    <span class="topbar-item">✦ Customizable names &amp; colours</span>
+    <span class="topbar-item">✦ Pan-India delivery</span>
+    <span class="topbar-item">✦ 6-10 days making time</span>
+    <span class="topbar-item">✦ Order in one tap on WhatsApp</span>
   </div>
+</div>
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#" class="brand">Shaadi <em>Box</em></a>
-      <ul class="nav-links">
+<header>
+  <div class="container">
+    <a href="#" class="brand" aria-label="ShaadiBox Home">Shaadi<em>Box</em></a>
+    <nav aria-label="Main navigation">
+      <ul>
         <li><a href="#collections">Collections</a></li>
-        <li><a href="#shop">Shop All</a></li>
-        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#catalog">Shop All</a></li>
+        <li><a href="#features">Why Us</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="https://wa.me/919262905197" target="_blank" rel="noopener" class="btn btn-maroon">Order on WhatsApp</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/9262905197?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20ShaadiBox%20products." class="btn btn-solid" target="_blank" rel="noopener">Order on WhatsApp</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">Handcrafted Wedding Essentials</div>
-      <h1>Make every ritual <em>unforgettable</em></h1>
-      <p class="hero-sub">Platters, brooches, favours and décor — handcrafted pieces for Haldi, Mehndi, Engagement and everything in between. Order in one tap on WhatsApp.</p>
-      <div class="hero-actions">
-        <a href="#shop" class="btn btn-maroon">Explore Collection</a>
-        <a href="https://wa.me/919262905197" target="_blank" rel="noopener" class="btn btn-gold">Order on WhatsApp</a>
-      </div>
-      <div class="hero-stats">
-        <div>
-          <div class="stat-num" id="stat-products">98+</div>
-          <div class="stat-label">Pieces</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-cats">23+</div>
-          <div class="stat-label">Collections</div>
-        </div>
-        <div>
-          <div class="stat-num">1-tap</div>
-          <div class="stat-label">WhatsApp Order</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-collage">
-      <div class="collage-ring"></div>
-      <div class="c-card c-left"><img id="hero-img-2" src="images/1000013119.jpg" alt="Wedding Platter"></div>
-      <div class="c-card c-main"><img id="hero-img-1" src="images/1000013118.jpg" alt="Haldi Platter"></div>
-      <div class="c-card c-right"><img id="hero-img-3" src="images/1000013120.jpg" alt="Bride Favours"></div>
-      <div class="rating-badge">
-        <strong>4.9</strong>
-        <span>Rated by Brides</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="collections">
-    <div class="section-head">
-      <div class="eyebrow">Shop By Occasion</div>
-      <h2>Curated Collections</h2>
-      <p>Each collection is designed for a specific ceremony — mix, match, and make it yours.</p>
-    </div>
-    <div class="collections-grid" id="collections-grid"></div>
-  </section>
-
-  <section class="section" id="shop">
-    <div class="section-head">
-      <div class="eyebrow">Complete Catalogue</div>
-      <h2>Shop All Pieces</h2>
-      <p>Tap any piece to view details or order directly with custom names and colours on WhatsApp.</p>
-    </div>
-
-    <div class="catalog-controls">
-      <div class="search-box">
-        <input type="search" id="search-input" placeholder="Search platters, haldi, ring trays, return favours...">
-      </div>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
       <div>
-        <select id="sort-select" class="sort-select">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="name-asc">Name: A to Z</option>
-        </select>
+        <p class="hero-kicker">Handcrafted Wedding Essentials</p>
+        <h1 id="hero-title">Make every ritual <em>unforgettable</em></h1>
+        <p class="hero-sub">Platters, brooches, favours and décor — handcrafted pieces for Haldi, Mehndi, Engagement and everything in between. Order in one tap on WhatsApp.</p>
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn btn-solid">Explore Collection</a>
+          <a href="https://wa.me/9262905197?text=Hi!%20I%27m%20planning%20a%20wedding%20and%20want%20to%20explore%20ShaadiBox%20products." class="btn btn-gold" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="ShaadiBox stats">
+          <div class="stat" role="listitem"><span class="stat-num" id="stat-products">—</span><span class="stat-label">Pieces</span></div>
+          <div class="stat" role="listitem"><span class="stat-num" id="stat-cats">—</span><span class="stat-label">Collections</span></div>
+          <div class="stat" role="listitem"><span class="stat-num">1-tap</span><span class="stat-label">WhatsApp Order</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="frame f1"><img src="images/1000143465-819x1024.jpg" alt="Haldi Platter" loading="lazy"></div>
+        <div class="frame f2"><img src="images/1000144941.jpg" alt="Engagement Platter" loading="lazy"></div>
+        <div class="frame f3"><img src="images/1000253065.jpg" alt="Floral Jewellery" loading="lazy"></div>
+        <div class="badge-float"><div class="num">4.9</div><div class="txt">Rated by brides</div></div>
       </div>
     </div>
-
-    <div class="filter-pills" id="filter-pills"></div>
-    <div class="result-count" id="result-count"></div>
-    <div class="product-grid" id="product-grid"></div>
   </section>
 
-  <footer id="contact">
-    <div class="footer-inner">
-      <div>
-        <a href="#" class="brand" style="color:#fff;">Shaadi <em>Box</em></a>
-        <p style="margin-top:8px;font-size:0.88rem;color:#c9b9b5;max-width:340px;">
-          Handcrafted wedding platters, ring trays, favours, and ceremony essentials delivered across India.
-        </p>
+  <section id="collections" class="section reveal" aria-labelledby="collections-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="kicker">Shop by Occasion</p>
+        <h2 id="collections-title">Curated Collections</h2>
+        <p>Each collection is designed for a specific ceremony — mix, match, and make it yours.</p>
       </div>
-      <div id="why-us">
-        <strong style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Collections</strong>
-        <ul class="footer-cats" id="footer-cats"></ul>
+      <div class="collections-grid stagger" id="collections-grid"></div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section reveal" aria-labelledby="catalog-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="kicker">All Pieces</p>
+        <h2 id="catalog-title">Browse the Full Catalogue</h2>
+        <p>Filter, search, and sort to find exactly what you need.</p>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            <input type="search" id="search-input" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+          </div>
+          <div class="sort-wrap">
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter by category"></div>
+        <div class="results-count" id="results-count" aria-live="polite"></div>
+      </div>
+      <div class="grid stagger" id="product-grid" role="list" aria-label="Products"></div>
+    </div>
+  </section>
+
+  <section id="features" class="section features reveal" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="kicker">Why ShaadiBox</p>
+        <h2 id="features-title">Crafted for Your Celebration</h2>
+        <p>Every detail considered, so you can focus on the moments that matter.</p>
+      </div>
+      <div class="features-grid stagger">
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+          <h3>Made to Order</h3>
+          <p>Customise names and colours on platters — just ask on WhatsApp.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+          <h3>Handcrafted</h3>
+          <p>Each piece is assembled by hand — no two are identical.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div>
+          <h3>Pan-India Delivery</h3>
+          <p>Shipping across India; making time 6–10 working days.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <h3>Order in One Tap</h3>
+          <p>Browse here, order on WhatsApp. No account, no checkout maze.</p>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-card">
-      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-      <img class="modal-img" id="modal-img" src="" alt="">
-      <div class="modal-info">
-        <span class="product-cat" id="modal-cat"></span>
-        <h3 class="product-title" id="modal-title" style="font-size:1.6rem;"></h3>
-        <div class="product-price" id="modal-price" style="font-size:1.3rem;"></div>
-        <p id="modal-desc" style="color:var(--muted);font-size:0.9rem;">Handcrafted to order. Customise names, dates, and floral colour palettes on WhatsApp.</p>
-        <a id="modal-wa" href="#" target="_blank" rel="noopener" class="btn btn-maroon" style="margin-top:auto;">Order This Piece on WhatsApp</a>
+  <section class="cta-banner reveal" aria-labelledby="cta-title">
+    <h2 id="cta-title" class="visually-hidden">Ready to plan?</h2>
+    <div class="container">
+      <h2>Planning a wedding? Let's box it beautifully.</h2>
+      <p>From Haldi platters to return favours — we'll handcraft every piece for your big day.</p>
+      <a href="https://wa.me/9262905197?text=Hi!%20I%27m%20planning%20a%20wedding%20and%20want%20to%20order%20custom%20pieces%20from%20ShaadiBox." class="btn btn-gold" target="_blank" rel="noopener">Start on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand" aria-label="ShaadiBox Home">Shaadi<em>Box</em></a>
+        <p>Handcrafted wedding décor, platters, brooches and favours. Made with love in India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul id="footer-cats"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#catalog">All Products</a></li>
+          <li><a href="#features">Why ShaadiBox</a></li>
+          <li><a href="https://wa.me/9262905197?text=Hi!%20I%20have%20a%20question%20about%20ShaadiBox." target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Order Via WhatsApp</h4>
+        <ul>
+          <li><a href="https://wa.me/9262905197" target="_blank" rel="noopener">+91 92629 05197</a></li>
+          <li style="margin-top:8px;font-size:13px;color:var(--gold-soft);">Mon–Sat, 10am–7pm IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ShaadiBox.in — Handcrafted wedding favours &amp; décor</span>
+      <span>Designed with <span style="color:var(--rose)">♥</span> for Indian weddings</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close modal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <div class="modal-media">
+      <img id="modal-main-img" alt="">
+      <div class="modal-thumbs" id="modal-thumbs" role="group" aria-label="Product images"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-cat" id="modal-cat"></p>
+      <h2 id="modal-name" class="modal-name"></h2>
+      <div class="modal-price" id="modal-price"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-actions">
+        <a id="modal-wa" class="btn btn-wa" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a id="modal-link" class="btn btn-ghost" target="_blank" rel="noopener">View on ShaadiBox.in</a>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- PASTE YOUR EXISTING LINES 486-885 <script>window.CATALOG = [...];</script> RIGHT HERE -->
-  <script>
-    window.CATALOG = window.CATALOG || [];
-  </script>
+<script>window.CATALOG=[{"id":130,"name":"Zen Bamboo Grove","slug":"zen-bamboo-grove","url":"https://shaadibox.in/zen-bamboo-grove/","price":90,"regular":90,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-01.jpg","src":"images/product-01.jpg","alt":"product 01"}]},{"id":134,"name":"Starlight Succulent","slug":"starlight-succulent","url":"https://shaadibox.in/starlight-succulent/","price":95,"regular":95,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-02.jpg","src":"images/product-02.jpg","alt":"product 02"}]},{"id":135,"name":"Silver Mist","slug":"silver-mist","url":"https://shaadibox.in/silver-mist/","price":92,"regular":92,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-03.jpg","src":"images/product-03.jpg","alt":"product 03"}]},{"id":154,"name":"Golden Glow","slug":"golden-glow","url":"https://shaadibox.in/golden-glow/","price":85,"regular":85,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-04.jpg","src":"images/product-04.jpg","alt":"product 04"}]},{"id":158,"name":"Desert Bloom","slug":"desert-bloom","url":"https://shaadibox.in/desert-bloom/","price":70,"regular":70,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-05.jpg","src":"images/product-05.jpg","alt":"product 05"}]},{"id":159,"name":"Tropical Breeze","slug":"tropical-breeze","url":"https://shaadibox.in/tropical-breeze/","price":80,"regular":80,"inStock":true,"categories":["Indoor Plants"],"images":[{"file":"product-06.jpg","src":"images/product-06.jpg","alt":"product 06"}]},{"id":6077,"name":"Haldi Platter HP01","slug":"haldi-platter-hp01","url":"https://shaadibox.in/haldi-platter-hp01/","price":1699,"regular":1999,"inStock":true,"categories":["Haldi Platters"],"images":[{"file":"1000143465.jpg","src":"images/1000143465.jpg","alt":""},{"file":"1000143464.jpg","src":"images/1000143464.jpg","alt":""},{"file":"1000143463.jpg","src":"images/1000143463.jpg","alt":""},{"file":"1000143462.jpg","src":"images/1000143462.jpg","alt":""},{"file":"1000143466.jpg","src":"images/1000143466.jpg","alt":""}]},{"id":6082,"name":"Haldi Platter HP02","slug":"haldi-platter-hp02","url":"https://shaadibox.in/haldi-platter-hp02/","price":1399,"regular":1599,"inStock":true,"categories":["Haldi Platters"],"images":[{"file":"1000143495.jpg","src":"images/1000143495.jpg","alt":""},{"file":"1000143496.jpg","src":"images/1000143496.jpg","alt":""},{"file":"1000143494.jpg","src":"images/1000143494.jpg","alt":""},{"file":"1000143497.jpg","src":"images/1000143497.jpg","alt":""}]},{"id":6086,"name":"Haldi Platter HP03","slug":"haldi-platter-hp03","url":"https://shaadibox.in/haldi-platter-hp03/","price":1699,"regular":1999,"inStock":true,"categories":["Haldi Platters"],"images":[{"file":"1000143518.jpg","src":"images/1000143518.jpg","alt":""},{"file":"1000143519.jpg","src":"images/1000143519.jpg","alt":""},{"file":"1000143520.jpg","src":"images/1000143520.jpg","alt":""}]},{"id":6097,"name":"Mehndi Platter MP01","slug":"mehndi-platter-mp01","url":"https://shaadibox.in/mehndi-platter-mp01/","price":799,"regular":899,"inStock":true,"categories":["Mehandi Tray"],"images":[{"file":"1000143718.jpg","src":"images/1000143718.jpg","alt":""},{"file":"1000143716.jpg","src":"images/1000143716.jpg","alt":""},{"file":"1000143717.jpg","src":"images/1000143717.jpg","alt":""}]},{"id":6100,"name":"Mehndi Platter MP02","slug":"mehndi-platter-mp02","url":"https://shaadibox.in/mehndi-platter-mp02/","price":1799,"regular":1999,"inStock":true,"categories":["Mehandi Tray"],"images":[{"file":"1000143723.jpg","src":"images/1000143723.jpg","alt":""},{"file":"1000143724.jpg","src":"images/1000143724.jpg","alt":""}]},{"id":6103,"name":"Mehndi Platter MP03","slug":"mehndi-platter-mp03","url":"https://shaadibox.in/mehndi-platter-mp03/","price":1699,"regular":1999,"inStock":true,"categories":["Mehandi Tray"],"images":[{"file":"1000143730.jpg","src":"images/1000143730.jpg","alt":""},{"file":"1000143731.jpg","src":"images/1000143731.jpg","alt":""}]},{"id":6108,"name":"Mehndi Platter MP04","slug":"mehndi-platter-mp04","url":"https://shaadibox.in/mehndi-platter-mp04/","price":2399,"regular":2799,"inStock":true,"categories":["Mehandi Tray"],"images":[{"file":"1000143807.jpg","src":"images/1000143807.jpg","alt":""},{"file":"1000143804.jpg","src":"images/1000143804.jpg","alt":""},{"file":"1000143805.jpg","src":"images/1000143805.jpg","alt":""},{"file":"1000143812.jpg","src":"images/1000143812.jpg","alt":""}]},{"id":6112,"name":"Peacock feather Haldi  Platter MPHP01","slug":"2-in-1-haldi-mehndi-platter-mphp01","url":"https://shaadibox.in/2-in-1-haldi-mehndi-platter-mphp01/","price":1199,"regular":1399,"inStock":false,"categories":["Haldi Platters","Mehandi Tray"],"images":[{"file":"1000144612.jpg","src":"images/1000144612.jpg","alt":""}]},{"id":6117,"name":"Engagement Platter EP01","slug":"engagement-platter-ep01","url":"https://shaadibox.in/engagement-platter-ep01/","price":1699,"regular":1899,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000144941.jpg","src":"images/1000144941.jpg","alt":"Engagement Ring Platter"},{"file":"1000144939.jpg","src":"images/1000144939.jpg","alt":"Engagement Ring Platter"},{"file":"1000144940.jpg","src":"images/1000144940.jpg","alt":"Engagement Ring Platter"},{"file":"1000144938.jpg","src":"images/1000144938.jpg","alt":"Engagement Ring Platter"}]},{"id":6120,"name":"Engagement Platter EP02","slug":"engagement-platter-ep02","url":"https://shaadibox.in/engagement-platter-ep02/","price":1799,"regular":1999,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000144948.jpg","src":"images/1000144948.jpg","alt":"Engagement Ring Platter"},{"file":"1000144949.jpg","src":"images/1000144949.jpg","alt":"Engagement Ring Platter"}]},{"id":6123,"name":"Engagement Platter EP03","slug":"engagement-platter-ep03","url":"https://shaadibox.in/engagement-platter-ep03/","price":1399,"regular":1599,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000144963.jpg","src":"images/1000144963.jpg","alt":"Engagement Ring Platter"},{"file":"1000144962.jpg","src":"images/1000144962.jpg","alt":"Engagement Ring Platter"}]},{"id":6129,"name":"Engagement Platter EP04","slug":"engagement-platter-ep04","url":"https://shaadibox.in/engagement-platter-ep04/","price":2499,"regular":2999,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000144980.jpg","src":"images/1000144980.jpg","alt":"Engagement Ring Platter"},{"file":"1000144982.jpg","src":"images/1000144982.jpg","alt":"Engagement Ring Platter"},{"file":"1000144979.jpg","src":"images/1000144979.jpg","alt":"Engagement Ring Platter"},{"file":"1000144981.jpg","src":"images/1000144981.jpg","alt":"Engagement Ring Platter"},{"file":"1000144983.jpg","src":"images/1000144983.jpg","alt":"Engagement Ring Platter"}]},{"id":6137,"name":"Engagement Platter EP06","slug":"engagement-platter-ep06","url":"https://shaadibox.in/engagement-platter-ep06/","price":1999,"regular":2499,"inStock":true,"categories":[],"images":[{"file":"1000145010.jpg","src":"images/1000145010.jpg","alt":"Engagement Ring Platter"},{"file":"1000145005.jpg","src":"images/1000145005.jpg","alt":"Engagement Ring Platter"},{"file":"1000145007.jpg","src":"images/1000145007.jpg","alt":"Engagement Ring Platter"},{"file":"1000145004.jpg","src":"images/1000145004.jpg","alt":"Engagement Ring Platter"}]},{"id":6171,"name":"BR1 Kundan Peacock Feather Lapel Brooch","slug":"kundan-peacock-feather-lapel-brooch","url":"https://shaadibox.in/kundan-peacock-feather-lapel-brooch/","price":45,"regular":50,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000186057-2.jpg","src":"images/1000186057-2.jpg","alt":""},{"file":"1000186059-2.jpg","src":"images/1000186059-2.jpg","alt":""},{"file":"1000186058-2.jpg","src":"images/1000186058-2.jpg","alt":""}]},{"id":6182,"name":"Kundan Peacock Feather Latkan Brooch","slug":"kundan-peacock-feather-latkan-brooch","url":"https://shaadibox.in/kundan-peacock-feather-latkan-brooch/","price":45,"regular":50,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000186074.jpg","src":"images/1000186074.jpg","alt":""},{"file":"1000186073.jpg","src":"images/1000186073.jpg","alt":""},{"file":"1000186071.jpg","src":"images/1000186071.jpg","alt":""},{"file":"1000186072.jpg","src":"images/1000186072.jpg","alt":""}]},{"id":6188,"name":"BR2 Krishna Metal Brooch  (1 piece)","slug":"krishna-metal-brooch-1-piece-2","url":"https://shaadibox.in/krishna-metal-brooch-1-piece-2/","price":45,"regular":55,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000187957.jpg","src":"images/1000187957.jpg","alt":""},{"file":"1000187956.jpg","src":"images/1000187956.jpg","alt":""}]},{"id":6191,"name":"Original Elaichi brooch  (1 piece)","slug":"original-elaichi-brooch-1-piece","url":"https://shaadibox.in/original-elaichi-brooch-1-piece/","price":139,"regular":149,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000187911.jpg","src":"images/1000187911.jpg","alt":""},{"file":"1000187912.jpg","src":"images/1000187912.jpg","alt":""}]},{"id":6198,"name":"Red Latkan Brooch  (1 Piece)","slug":"red-latkan-brooch-1-piece","url":"https://shaadibox.in/red-latkan-brooch-1-piece/","price":42,"regular":45,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000212220.jpg","src":"images/1000212220.jpg","alt":""},{"file":"1000212221.jpg","src":"images/1000212221.jpg","alt":""},{"file":"1000212219.jpg","src":"images/1000212219.jpg","alt":""}]},{"id":6206,"name":"🧿Evil Eye Brooch🧿 (1 Piece)","slug":"evil-eye-brooch","url":"https://shaadibox.in/evil-eye-brooch/","price":42,"regular":45,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000212253.jpg","src":"images/1000212253.jpg","alt":""},{"file":"1000212255.jpg","src":"images/1000212255.jpg","alt":""},{"file":"1000212254.jpg","src":"images/1000212254.jpg","alt":""}]},{"id":6209,"name":"Organza Floral Brooch (1 Piece)","slug":"organza-floral-brooch","url":"https://shaadibox.in/organza-floral-brooch/","price":28,"regular":35,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000218459.jpg","src":"images/1000218459.jpg","alt":""},{"file":"1000218458.jpg","src":"images/1000218458.jpg","alt":""}]},{"id":6212,"name":"Engagement Platter EP01 (A)","slug":"engagement-platter-ep01-a","url":"https://shaadibox.in/engagement-platter-ep01-a/","price":2250,"regular":2499,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000219807.jpg","src":"images/1000219807.jpg","alt":""},{"file":"1000219806.jpg","src":"images/1000219806.jpg","alt":""}]},{"id":6216,"name":"Engagement Platter EP09","slug":"engagement-platter-ep09","url":"https://shaadibox.in/engagement-platter-ep09/","price":1699,"regular":1999,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000219819.jpg","src":"images/1000219819.jpg","alt":""},{"file":"1000219817.jpg","src":"images/1000219817.jpg","alt":""},{"file":"1000219818.jpg","src":"images/1000219818.jpg","alt":""}]},{"id":6220,"name":"Floral Bridal Set for Haldi /Mehndi function","slug":"floral-bridal-set-for-haldi-mehndi-function","url":"https://shaadibox.in/floral-bridal-set-for-haldi-mehndi-function/","price":599,"regular":799,"inStock":true,"categories":["Floral Jewellery"],"images":[{"file":"1000061228.jpg","src":"images/1000061228.jpg","alt":""}]},{"id":6224,"name":"🧿Evil Eye Beaded Bracelet🧿 (1 Piece)","slug":"%f0%9f%a7%bfevil-eye-beaded-bracelet%f0%9f%a7%bf-1-piece","url":"https://shaadibox.in/%f0%9f%a7%bfevil-eye-beaded-bracelet%f0%9f%a7%bf-1-piece/","price":49,"regular":60,"inStock":true,"categories":["Return Favours"],"images":[{"file":"1000061230.jpg","src":"images/1000061230.jpg","alt":""},{"file":"1000061232.jpg","src":"images/1000061232.jpg","alt":""},{"file":"1000061231.jpg","src":"images/1000061231.jpg","alt":""}]},{"id":6228,"name":"Tassel Bangle (1 Piece)","slug":"tassel-bangle","url":"https://shaadibox.in/tassel-bangle/","price":49,"regular":59,"inStock":true,"categories":["Hand Accessories / Kaleera / Bangle","Return Favours"],"images":[{"file":"1000061235.jpg","src":"images/1000061235.jpg","alt":""},{"file":"1000061237.jpg","src":"images/1000061237.jpg","alt":""},{"file":"1000061236.jpg","src":"images/1000061236.jpg","alt":""}]},{"id":6230,"name":"Barfi Kundan Bracelet (1 Piece)","slug":"barfi-kundan-bracelet","url":"https://shaadibox.in/barfi-kundan-bracelet/","price":39,"regular":49,"inStock":true,"categories":["Return Favours"],"images":[{"file":"1000061277.jpg","src":"images/1000061277.jpg","alt":""}]},{"id":6232,"name":"Flower Kundan Bracelet (1 Piece)","slug":"flower-kundan-bracelet","url":"https://shaadibox.in/flower-kundan-bracelet/","price":39,"regular":49,"inStock":true,"categories":["Return Favours"],"images":[{"file":"1000061278.jpg","src":"images/1000061278.jpg","alt":""}]},{"id":6235,"name":"Flower Kundan Mala (1 Piece)","slug":"flower-kundan-mala","url":"https://shaadibox.in/flower-kundan-mala/","price":90,"regular":99,"inStock":true,"categories":["Return Favours","Swagat Mala & Dupatta"],"images":[{"file":"1000061281.jpg","src":"images/1000061281.jpg","alt":""},{"file":"1000061282.jpg","src":"images/1000061282.jpg","alt":"Barat Swagat Dupatta"}]},{"id":6237,"name":"Yellow Long Flower Bunch (1 Piece)","slug":"yellow-long-flower-bunch","url":"https://shaadibox.in/yellow-long-flower-bunch/","price":120,"regular":150,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061287.jpg","src":"images/1000061287.jpg","alt":""}]},{"id":6239,"name":"Blue Long Flower Bunch (1 Piece)","slug":"blue-long-flower-bunch","url":"https://shaadibox.in/blue-long-flower-bunch/","price":120,"regular":150,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061288.jpg","src":"images/1000061288.jpg","alt":""}]},{"id":6241,"name":"Premium L Shape Pair Flower Bunch (1 Pair)","slug":"premium-l-shape-pair-flower-bunch","url":"https://shaadibox.in/premium-l-shape-pair-flower-bunch/","price":330,"regular":370,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061291.jpg","src":"images/1000061291.jpg","alt":""}]},{"id":6243,"name":"Pink Shade Long Flower Bunch (1 Piece)","slug":"pink-shade-long-flower-bunch-1-piece","url":"https://shaadibox.in/pink-shade-long-flower-bunch-1-piece/","price":120,"regular":150,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061292.jpg","src":"images/1000061292.jpg","alt":""}]},{"id":6245,"name":"Small Flower Bunch 001 (1 Piece)","slug":"small-flower-bunch-001-1-piece","url":"https://shaadibox.in/small-flower-bunch-001-1-piece/","price":80,"regular":99,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061320.jpg","src":"images/1000061320.jpg","alt":""}]},{"id":6247,"name":"Small Flower Bunch 002 (1 Piece)","slug":"small-flower-bunch-002-1-piece","url":"https://shaadibox.in/small-flower-bunch-002-1-piece/","price":80,"regular":99,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061321.jpg","src":"images/1000061321.jpg","alt":""}]},{"id":6249,"name":"Small Flower Bunch 003 (1 Piece)","slug":"small-flower-bunch-003-1-piece","url":"https://shaadibox.in/small-flower-bunch-003-1-piece/","price":80,"regular":99,"inStock":true,"categories":["Flower Bunches"],"images":[{"file":"1000061322.jpg","src":"images/1000061322.jpg","alt":""}]},{"id":6262,"name":"Gotapatti Welcome Dupatta","slug":"gotapatti-welcome-dupatta","url":"https://shaadibox.in/gotapatti-welcome-dupatta/","price":65,"regular":70,"inStock":true,"categories":["Swagat Mala & Dupatta"],"images":[{"file":"1000097005.jpg","src":"images/1000097005.jpg","alt":"Barat Swagat Dupatta"},{"file":"1000097008.jpg","src":"images/1000097008.jpg","alt":"Barat Swagat Dupatta"}]},{"id":6332,"name":"Premium Engagement Platter (Blue Theme)","slug":"premium-engagement-platter-blue-theme","url":"https://shaadibox.in/premium-engagement-platter-blue-theme/","price":2250,"regular":2499,"inStock":true,"categories":["Engagement Ring Platter"],"images":[{"file":"1000237114.jpg","src":"images/1000237114.jpg","alt":""},{"file":"1000237113.jpg","src":"images/1000237113.jpg","alt":""}]},{"id":27061,"name":"Floral Bridal Jwellery Set for Haldi /Mehndi function FBJ1","slug":"floral-bridal-jwellery-set-for-haldi-mehndi-function-fbj1","url":"https://shaadibox.in/floral-bridal-jwellery-set-for-haldi-mehndi-function-fbj1/","price":799,"regular":899,"inStock":true,"categories":["Floral Jewellery"],"images":[{"file":"1000253064.jpg","src":"images/1000253064.jpg","alt":"Floral Bridal Jwellery Set for Haldi /Mehndi function FBJ1"},{"file":"1000253065.jpg","src":"images/1000253065.jpg","alt":"Floral Bridal Jwellery Set for Haldi /Mehndi function FBJ1"},{"file":"1000253063.jpg","src":"images/1000253063.jpg","alt":"Floral Bridal Jwellery Set for Haldi /Mehndi function FBJ1"}]},{"id":27066,"name":"Barfi Shape Kundan Ring","slug":"barfi-shape-kundan-ring","url":"https://shaadibox.in/barfi-shape-kundan-ring/","price":35,"regular":45,"inStock":true,"categories":["Return Favours"],"images":[{"file":"1000253096.jpg","src":"images/1000253096.jpg","alt":"Barfi Shape Kundan Ring"},{"file":"1000253095.jpg","src":"images/1000253095.jpg","alt":"Barfi Shape Kundan Ring"},{"file":"1000253097.jpg","src":"images/1000253097.jpg","alt":"Barfi Shape Kundan Ring"}]},{"id":27069,"name":"Haldi Thali Platter","slug":"haldi-thali-platter","url":"https://shaadibox.in/haldi-thali-platter/","price":499,"regular":599,"inStock":true,"categories":["Haldi Platters"],"images":[{"file":"1000253100.jpg","src":"images/1000253100.jpg","alt":"Budget Haldi Thali Platter"},{"file":"1000253101.jpg","src":"images/1000253101.jpg","alt":"Budget Haldi Thali Platter"}]},{"id":27146,"name":"Haldi Platter HP04","slug":"haldi-platter-hp04","url":"https://shaadibox.in/haldi-platter-hp04/","price":2499,"regular":2799,"inStock":true,"categories":["Haldi Platters"],"images":[{"file":"1000013119.jpg","src":"images/1000013119.jpg","alt":""},{"file":"1000013120.jpg","src":"images/1000013120.jpg","alt":""},{"file":"1000013118.jpg","src":"images/1000013118.jpg","alt":""},{"file":"1000013121.jpg","src":"images/1000013121.jpg","alt":""}]},{"id":27151,"name":"Mehndi Platter MP05","slug":"mehndi-platter-mp05","url":"https://shaadibox.in/mehndi-platter-mp05/","price":2499,"regular":2799,"inStock":true,"categories":["Mehandi Tray"],"images":[{"file":"1000015589.jpg","src":"images/1000015589.jpg","alt":""},{"file":"1000015591.jpg","src":"images/1000015591.jpg","alt":""},{"file":"1000015590.jpg","src":"images/1000015590.jpg","alt":""}]},{"id":27163,"name":"Yellow Kaleera Bangle (1 Pair)","slug":"yellow-kaleera-bangle-1-pair","url":"https://shaadibox.in/yellow-kaleera-bangle-1-pair/","price":599,"regular":799,"inStock":true,"categories":["Hand Accessories / Kaleera / Bangle"],"images":[{"file":"1000018570.jpg","src":"images/1000018570.jpg","alt":""}]},{"id":27182,"name":"Decorated Puja Thali For Wedding DPT2","slug":"decorated-puja-thali-for-wedding-dpt2","url":"https://shaadibox.in/decorated-puja-thali-for-wedding-dpt2/","price":699,"regular":899,"inStock":true,"categories":[],"images":[{"file":"1000033433.jpg","src":"images/1000033433.jpg","alt":""},{"file":"1000033434.jpg","src":"images/1000033434.jpg","alt":""}]},{"id":27231,"name":"Decorated Fancy Bindi Patta for Return Favour & Wedding","slug":"decorated-fancy-bindi-patta-for-return-favour-wedding","url":"https://shaadibox.in/decorated-fancy-bindi-patta-for-return-favour-wedding/","price":19,"regular":25,"inStock":true,"categories":["Return Favours","Return Gifts"],"images":[{"file":"1000116698.jpg","src":"images/1000116698.jpg","alt":""},{"file":"1000116699.jpg","src":"images/1000116699.jpg","alt":""}]},{"id":27235,"name":"Colourful Morpankh Brooches for Wedding/ Baraat Swagat","slug":"colourful-morpankh-brooches-for-wedding-baraat-swagat","url":"https://shaadibox.in/colourful-morpankh-brooches-for-wedding-baraat-swagat/","price":45,"regular":50,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000116703.jpg","src":"images/1000116703.jpg","alt":""},{"file":"1000116702.jpg","src":"images/1000116702.jpg","alt":""}]},{"id":27249,"name":"Madhubani Printed Dupatta  (2.25m)","slug":"madhubani-printed-dupatta-2-25m","url":"https://shaadibox.in/madhubani-printed-dupatta-2-25m/","price":199,"regular":250,"inStock":true,"categories":["Swagat Mala & Dupatta"],"images":[{"file":"1000258848.jpg","src":"images/1000258848.jpg","alt":""},{"file":"1000258850.jpg","src":"images/1000258850.jpg","alt":""},{"file":"1000258849.jpg","src":"images/1000258849.jpg","alt":""}]},{"id":27252,"name":"Madhubani Printed Stole for Baraat Swagat (1.3m)","slug":"madhubani-printed-stole-for-baraat-swagat-1-3m","url":"https://shaadibox.in/madhubani-printed-stole-for-baraat-swagat-1-3m/","price":130,"regular":180,"inStock":true,"categories":["Swagat Mala & Dupatta"],"images":[{"file":"1000258916.jpg","src":"images/1000258916.jpg","alt":""},{"file":"1000258917.jpg","src":"images/1000258917.jpg","alt":""}]},{"id":27256,"name":"Red Kairi Brooches for Wedding & Mayra","slug":"red-kairi-brooches-for-wedding-mayra-2","url":"https://shaadibox.in/red-kairi-brooches-for-wedding-mayra-2/","price":32,"regular":39,"inStock":true,"categories":["Brooches"],"images":[{"file":"1000258918.jpg","src":"images/1000258918.jpg","alt":""},{"file":"1000258919.jpg","src":"images/1000258919.jpg","alt":""}]},{"id":27259,"name":"Multicolour Floral Bracelet for Return Favour","slug":"multicolour-floral-bracelet-for-return-favour","url":"https://shaadibox.in/multicolour-floral-bracelet-for-return-favour/","price":39,"regular":49,"inStock":true,"categories":["Floral Jewellery","Hand Accessories / Kaleera / Bangle","Return Favours"],"images":[{"file":"1000258933.jpg","src":"images/1000258933.jpg","alt":""},{"file":"1000258932.jpg","src":"images/1000258932.jpg","alt":""}]},{"id":27262,"name":"HMH2 Bandhej Box Hamper for Return Favour","slug":"bandhej-box-hamper-for-return-favour","url":"https://shaadibox.in/bandhej-box-hamper-for-return-favour/","price":198,"regular":220,"inStock":true,"categories":["Hampers","Return Favours"],"images":[{"file":"1000258943.jpg","src":"images/1000258943.jpg","alt":""},{"file":"1000258944.jpg","src":"images/1000258944.jpg","alt":""}]},{"id":27265,"name":"Decorated Puja Thali For Wedding Varmala/Sagan","slug":"decorated-puja-thali-for-wedding-varmala-sagan","url":"https://shaadibox.in/decorated-puja-thali-for-wedding-varmala-sagan/","price":599,"regular":699,"inStock":true,"categories":["Puja Thali"],"images":[{"file":"1000259885.jpg","src":"images/1000259885.jpg","alt":""},{"file":"1000259888.jpg","src":"images/1000259888.jpg","alt":""}]},{"id":27267,"name":"Decorated Puja Thali For Wedding Varmala/Sagan DPT3","slug":"decorated-puja-thali-for-wedding-varmala-sagan-dpt3","url":"https://shaadibox.in/decorated-puja-thali-for-wedding-varmala-sagan-dpt3/","price":599,"regular":699,"inStock":true,"categories":["Puja Thali"],"images":[{"file":"1000259887.jpg","src":"images/1000259887.jpg","alt":""}]},{"id":27271,"name":"P5 Lahariya Print Potli for Wedding Return Favour","slug":"lahariya-print-potli-for-wedding-return-favour","url":"https://shaadibox.in/lahariya-print-potli-for-wedding-return-favour/","price":99,"regular":125,"inStock":true,"categories":["Potli Bags"],"images":[{"file":"1000315530.jpg","src":"images/1000315530.jpg","alt":""},{"file":"1000315848.jpg","src":"images/1000315848.jpg","alt":""}]},{"id":27274,"name":"P4 Floral Embroidered Potli for Wedding Return Gifts","slug":"floral-embroidered-potli-for-wedding-return-gifts","url":"https://shaadibox.in/floral-embroidered-potli-for-wedding-return-gifts/","price":110,"regular":150,"inStock":true,"categories":["Potli Bags"],"images":[{"file":"1001028598.jpg","src":"images/1001028598.jpg","alt":""},{"file":"1000315851.jpg","src":"images/1000315851.jpg","alt":""},{"file":"1000315857.jpg","src":"images/1000315857.jpg","alt":""}]},{"id":27277,"name":"Affordable Multicolour Rings For Return Favour","slug":"affordable-multicolour-rings-for-return-favour","url":"https://shaadibox.in/affordable-multicolour-rings-for-return-favour/","price":15,"regular":20,"inStock":true,"categories":[],"images":[{"file":"1000315912.jpg","src":"images/1000315912.jpg","alt":""},{"file":"1000315913.jpg","src":"images/1000315913.jpg","alt":""}]},{"id":27278,"name":"Affordable Multicolour Rings For Return Favour","slug":"affordable-multicolour-rings-for-return-favour-2","url":"https://shaadibox.in/affordable-multicolour-rings-for-return-favour-2/","price":15,"regular":20,"inStock":true,"categories":[],"images":[{"file":"1000315912.jpg","src":"images/1000315912.jpg","alt":""},{"file":"1000315913.jpg","src":"images/1000315913.jpg","alt":""}]},{"id":27282,"name":"Ready to use Flower Shaped Rangoli R1A","slug":"ready-to-use-flower-shaped-rangoli-r1a","url":"https://shaadibox.in/ready-to-use-flower-shaped-rangoli-r1a/","price":899,"regular":999,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400251.jpg","src":"images/1000400251.jpg","alt":""},{"file":"1000400252.jpg","src":"images/1000400252.jpg","alt":""}]},{"id":27291,"name":"Ready to use Flower Shaped Rangoli R1B Green","slug":"ready-to-use-flower-shaped-rangoli-r1b-green","url":"https://shaadibox.in/ready-to-use-flower-shaped-rangoli-r1b-green/","price":899,"regular":999,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400253.jpg","src":"images/1000400253.jpg","alt":""}]},{"id":27294,"name":"Ready to use Lotus Pompom Rangoli R2","slug":"ready-to-use-lotus-pompom-rangoli-r2","url":"https://shaadibox.in/ready-to-use-lotus-pompom-rangoli-r2/","price":999,"regular":1199,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400272.jpg","src":"images/1000400272.jpg","alt":""},{"file":"1000400273.jpg","src":"images/1000400273.jpg","alt":""}]},{"id":27297,"name":"Reversible Rangoli Set R3A (Red+Pink)","slug":"reversible-rangoli-r3a-redpink","url":"https://shaadibox.in/reversible-rangoli-r3a-redpink/","price":1199,"regular":1499,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400299.jpg","src":"images/1000400299.jpg","alt":""},{"file":"1000400301.jpg","src":"images/1000400301.jpg","alt":""}]},{"id":27301,"name":"Reversible Rangoli Set R3B (Peacock+Pink)","slug":"reversible-rangoli-set-r3b-peacockpink","url":"https://shaadibox.in/reversible-rangoli-set-r3b-peacockpink/","price":1199,"regular":1499,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400300.jpg","src":"images/1000400300.jpg","alt":""},{"file":"1000400301-1.jpg","src":"images/1000400301-1.jpg","alt":""}]},{"id":27304,"name":"Reversible Rangoli Set R3C (Blue + Pink)","slug":"reversible-rangoli-set-r3c-blue-pink","url":"https://shaadibox.in/reversible-rangoli-set-r3c-blue-pink/","price":1199,"regular":1499,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400298.jpg","src":"images/1000400298.jpg","alt":""},{"file":"1000400301-2.jpg","src":"images/1000400301-2.jpg","alt":""}]},{"id":27307,"name":"Reversible Rangoli Set R3C (Yellow + Pink)","slug":"reversible-rangoli-set-r3c-yellow-pink","url":"https://shaadibox.in/reversible-rangoli-set-r3c-yellow-pink/","price":1199,"regular":1499,"inStock":true,"categories":["Diwali Collection","Rangoli Collection"],"images":[{"file":"1000400297.jpg","src":"images/1000400297.jpg","alt":""},{"file":"1000400301-3.jpg","src":"images/1000400301-3.jpg","alt":""}]},{"id":27311,"name":"SL6 Peacock Round Big Wall hanging Pair","slug":"sl6-peacock-round-big-wall-hanging-pair","url":"https://shaadibox.in/sl6-peacock-round-big-wall-hanging-pair/","price":1199,"regular":1499,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000410508.jpg","src":"images/1000410508.jpg","alt":""},{"file":"1000410506.jpg","src":"images/1000410506.jpg","alt":""},{"file":"1000410507.jpg","src":"images/1000410507.jpg","alt":""}]},{"id":27314,"name":"SL3 Parrot Shubh Labh Hanging Pair","slug":"sl3-parrot-shubh-labh-hanging-pair","url":"https://shaadibox.in/sl3-parrot-shubh-labh-hanging-pair/","price":99,"regular":149,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000410524.jpg","src":"images/1000410524.jpg","alt":""},{"file":"1000410525.jpg","src":"images/1000410525.jpg","alt":""}]},{"id":27318,"name":"SL4 Long Lotus Floral Shubh Labh Pair","slug":"sl4-long-lotus-floral-shubh-labh-pair","url":"https://shaadibox.in/sl4-long-lotus-floral-shubh-labh-pair/","price":149,"regular":199,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000410534.jpg","src":"images/1000410534.jpg","alt":""},{"file":"1000410535.jpg","src":"images/1000410535.jpg","alt":""},{"file":"1000410533.jpg","src":"images/1000410533.jpg","alt":""}]},{"id":27321,"name":"SL7 Evil Eye Car / Wall Hanging (1Piece)","slug":"sl7-evil-eye-car-wall-hanging-pair","url":"https://shaadibox.in/sl7-evil-eye-car-wall-hanging-pair/","price":150,"regular":199,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000410546.jpg","src":"images/1000410546.jpg","alt":""},{"file":"1000410547.jpg","src":"images/1000410547.jpg","alt":""}]},{"id":27327,"name":"PB1 Net Potli with Gota work (7*5 inch)","slug":"net-potli-with-gota-work","url":"https://shaadibox.in/net-potli-with-gota-work/","price":29,"regular":39,"inStock":true,"categories":["Potli Bags"],"images":[{"file":"1000454203.jpg","src":"images/1000454203.jpg","alt":""},{"file":"1000454204.jpg","src":"images/1000454204.jpg","alt":""},{"file":"1000454205-1.jpg","src":"images/1000454205-1.jpg","alt":""}]},{"id":27332,"name":"PB3 Multicolour Organza Carry Bag (10*8 inch)","slug":"pb3-multicolour-organza-carry-bag-108-inch","url":"https://shaadibox.in/pb3-multicolour-organza-carry-bag-108-inch/","price":50,"regular":70,"inStock":true,"categories":["Potli Bags"],"images":[{"file":"1000454264.jpg","src":"images/1000454264.jpg","alt":""},{"file":"1000454262.jpg","src":"images/1000454262.jpg","alt":""},{"file":"1000454263.jpg","src":"images/1000454263.jpg","alt":""}]},{"id":27340,"name":"CH1 Lotus Tlight Candle Holder","slug":"ch1-lotus-tlight-candle-holder","url":"https://shaadibox.in/ch1-lotus-tlight-candle-holder/","price":165,"regular":199,"inStock":true,"categories":["Candle Holder","Diwali Collection"],"images":[{"file":"1000466917-1.jpg","src":"images/1000466917-1.jpg","alt":""},{"file":"1000466918-1.jpg","src":"images/1000466918-1.jpg","alt":""}]},{"id":27344,"name":"CH2 Swastik Rangoli & Candle Holder (8 inch)","slug":"ch2-swastik-rangoli-candle-holder-8-inch","url":"https://shaadibox.in/ch2-swastik-rangoli-candle-holder-8-inch/","price":145,"regular":199,"inStock":true,"categories":["Candle Holder","Diwali Collection","Rangoli Collection"],"images":[{"file":"1000466921.jpg","src":"images/1000466921.jpg","alt":""},{"file":"1000466920.jpg","src":"images/1000466920.jpg","alt":""},{"file":"1000466919.jpg","src":"images/1000466919.jpg","alt":""}]},{"id":27347,"name":"HMH1 Mehandi Favour Hamper","slug":"hmh1-mehandi-favour-hamper","url":"https://shaadibox.in/hmh1-mehandi-favour-hamper/","price":213,"regular":250,"inStock":true,"categories":["Hampers","Return Favours"],"images":[{"file":"1000466947.jpg","src":"images/1000466947.jpg","alt":""},{"file":"1000466948.jpg","src":"images/1000466948.jpg","alt":""}]},{"id":27353,"name":"HMH3 Return Gift Hamper for Ladies","slug":"hmh3-return-gift-hamper-for-ladies","url":"https://shaadibox.in/hmh3-return-gift-hamper-for-ladies/","price":225,"regular":250,"inStock":true,"categories":["Hampers","Return Gifts"],"images":[{"file":"1000466973.jpg","src":"images/1000466973.jpg","alt":""},{"file":"1000466974.jpg","src":"images/1000466974.jpg","alt":""},{"file":"1000466975.jpg","src":"images/1000466975.jpg","alt":""}]},{"id":27414,"name":"CH3 Multicolour Floral Candle Holder","slug":"ch3-multicolour-floral-candle-holder","url":"https://shaadibox.in/ch3-multicolour-floral-candle-holder/","price":68,"regular":80,"inStock":true,"categories":["Candle Holder","Diwali Collection"],"images":[{"file":"1000472130.jpg","src":"images/1000472130.jpg","alt":""},{"file":"1000472131.jpg","src":"images/1000472131.jpg","alt":""}]},{"id":27417,"name":"CH4 Crystal Candle Holder","slug":"ch4-crystal-candle-holder","url":"https://shaadibox.in/ch4-crystal-candle-holder/","price":60,"regular":80,"inStock":true,"categories":["Candle Holder","Diwali Collection"],"images":[{"file":"1000472128.jpg","src":"images/1000472128.jpg","alt":""},{"file":"1000472129.jpg","src":"images/1000472129.jpg","alt":""}]},{"id":27422,"name":"CH5 Gotapatti Pompom Candle Holder","slug":"ch5-gotapatti-pompom-candle-holder","url":"https://shaadibox.in/ch5-gotapatti-pompom-candle-holder/","price":185,"regular":225,"inStock":true,"categories":["Candle Holder","Diwali Collection","Rangoli Collection"],"images":[{"file":"1000472174.jpg","src":"images/1000472174.jpg","alt":""},{"file":"1000472175.jpg","src":"images/1000472175.jpg","alt":""}]},{"id":27425,"name":"CH6 Kundan Candle Holder","slug":"ch6-kundan-candle-holder","url":"https://shaadibox.in/ch6-kundan-candle-holder/","price":49,"regular":70,"inStock":true,"categories":["Candle Holder","Diwali Collection"],"images":[{"file":"1000472176.jpg","src":"images/1000472176.jpg","alt":""},{"file":"1000472177.jpg","src":"images/1000472177.jpg","alt":""}]},{"id":27428,"name":"SL1 Pichwai Cow Rectangle (Small) Shubh Labh Pair","slug":"sl1-pichwai-cow-rectangle-small-shubh-labh-pair","url":"https://shaadibox.in/sl1-pichwai-cow-rectangle-small-shubh-labh-pair/","price":110,"regular":150,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000472184.jpg","src":"images/1000472184.jpg","alt":""},{"file":"1000472185.jpg","src":"images/1000472185.jpg","alt":""}]},{"id":27431,"name":"SL5 Pichwai Cow Shaped Shubh Labh Pair","slug":"sl5-pichwai-cow-shaped-shubh-labh-pair","url":"https://shaadibox.in/sl5-pichwai-cow-shaped-shubh-labh-pair/","price":65,"regular":99,"inStock":true,"categories":["Diwali Collection","Wall Hanging/Shubh Labh"],"images":[{"file":"1000472188.jpg","src":"images/1000472188.jpg","alt":""},{"file":"1000472189.jpg","src":"images/1000472189.jpg","alt":""}]},{"id":27433,"name":"T1A Pink Floral Toran","slug":"t1a-pink-floral-toran","url":"https://shaadibox.in/t1a-pink-floral-toran/","price":450,"regular":650,"inStock":true,"categories":["Diwali Collection","Toran/Bandarwal"],"images":[{"file":"1000472192.jpg","src":"images/1000472192.jpg","alt":""}]},{"id":27435,"name":"T1B Red Floral Toran","slug":"t1b-red-floral-toran","url":"https://shaadibox.in/t1b-red-floral-toran/","price":450,"regular":650,"inStock":true,"categories":["Diwali Collection","Toran/Bandarwal"],"images":[{"file":"1000472193.jpg","src":"images/1000472193.jpg","alt":""}]},{"id":27442,"name":"Jhumka Earring with Cards","slug":"jhumka-earring-with-cards","url":"https://shaadibox.in/jhumka-earring-with-cards/","price":45,"regular":55,"inStock":true,"categories":["Earring Collection","Return Favours"],"images":[{"file":"1001028197.jpg","src":"images/1001028197.jpg","alt":""},{"file":"1001028198.jpg","src":"images/1001028198.jpg","alt":""}]},{"id":27446,"name":"Rose Mangtika for Return Favours","slug":"rose-mangtika-for-return-favours","url":"https://shaadibox.in/rose-mangtika-for-return-favours/","price":30,"regular":40,"inStock":true,"categories":["Mangtika Collection","Return Favours"],"images":[{"file":"1001028278.jpg","src":"images/1001028278.jpg","alt":""},{"file":"1001028279.jpg","src":"images/1001028279.jpg","alt":""}]},{"id":27449,"name":"Floral Stone Mangtika for Return Favour","slug":"floral-stone-mangtika-for-return-favour","url":"https://shaadibox.in/floral-stone-mangtika-for-return-favour/","price":35,"regular":45,"inStock":true,"categories":["Mangtika Collection","Return Favours"],"images":[{"file":"1001028574.jpg","src":"images/1001028574.jpg","alt":""},{"file":"1001028575.jpg","src":"images/1001028575.jpg","alt":""}]},{"id":27452,"name":"Bandhej Mangtika for Return Favour","slug":"bandhej-mangtika-for-return-favour","url":"https://shaadibox.in/bandhej-mangtika-for-return-favour/","price":39,"regular":45,"inStock":true,"categories":["Mangtika Collection","Return Favours"],"images":[{"file":"1001028576.jpg","src":"images/1001028576.jpg","alt":""},{"file":"1001028577.jpg","src":"images/1001028577.jpg","alt":""}]},{"id":27455,"name":"Velvet Rose Bracelet for Return Favour","slug":"velvet-rose-bracelet-for-return-favour","url":"https://shaadibox.in/velvet-rose-bracelet-for-return-favour/","price":49,"regular":55,"inStock":true,"categories":["Bracelet Collection","Return Favours"],"images":[{"file":"1001028582.jpg","src":"images/1001028582.jpg","alt":""},{"file":"1001028583.jpg","src":"images/1001028583.jpg","alt":""}]},{"id":27458,"name":"Satin Floral Mangtika","slug":"satin-floral-mangtika","url":"https://shaadibox.in/satin-floral-mangtika/","price":30,"regular":35,"inStock":true,"categories":["Mangtika Collection","Return Favours"],"images":[{"file":"1001028596.jpg","src":"images/1001028596.jpg","alt":""},{"file":"1001028597.jpg","src":"images/1001028597.jpg","alt":""}]},{"id":27462,"name":"Bandhej Pooja Thal","slug":"bandhej-pooja-thal","url":"https://shaadibox.in/bandhej-pooja-thal/","price":999,"regular":1299,"inStock":true,"categories":["Puja Thali"],"images":[{"file":"1001028602.jpg","src":"images/1001028602.jpg","alt":""},{"file":"1001028603.jpg","src":"images/1001028603.jpg","alt":""}]},{"id":27465,"name":"Lehriya Gotapatti Potli","slug":"lehriya-gotapatti-potli","url":"https://shaadibox.in/lehriya-gotapatti-potli/","price":125,"regular":150,"inStock":true,"categories":["Potli Bags"],"images":[{"file":"1001028604.jpg","src":"images/1001028604.jpg","alt":""},{"file":"1001028612.jpg","src":"images/1001028612.jpg","alt":""}]},{"id":27468,"name":"Ushika Affordable Toran 3.5Feet","slug":"ushika-affordable-toran-3-5feet","url":"https://shaadibox.in/ushika-affordable-toran-3-5feet/","price":999,"regular":1499,"inStock":true,"categories":["Ushika Collection"],"images":[{"file":"1001128300.jpg","src":"images/1001128300.jpg","alt":""}]},{"id":27471,"name":"Lehariya Potli Hamper for Return Favours","slug":"lehariya-potli-hamper-for-return-favours","url":"https://shaadibox.in/lehariya-potli-hamper-for-return-favours/","price":362,"regular":400,"inStock":true,"categories":["Hampers"],"images":[{"file":"1001128820.jpg","src":"images/1001128820.jpg","alt":""},{"file":"1001128823.jpg","src":"images/1001128823.jpg","alt":""}]}]
+;</script>
 
-  <script>
-    (function () {
-      'use strict';
-      var CATALOG = Array.isArray(window.CATALOG) ? window.CATALOG : [];
-      var WA_NUMBER = '919262905197';
-      var fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
-      var state = { q: '', cat: 'All', sort: 'featured' };
+<!-- ================= SECRET OWNER STUDIO ================= -->
+<style>
+  .sb-admin-overlay { position: fixed; inset: 0; background: rgba(20,8,10,.72); backdrop-filter: blur(8px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .sb-admin-overlay.open { display: flex; }
+  .sb-admin-box { background: var(--ivory, #FAF6EF); color: var(--ink, #241512); width: min(96vw, 920px); max-height: 90vh; border-radius: 24px; border: 2px solid var(--gold, #C6A15B); box-shadow: 0 25px 70px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden; font-family: 'Jost', sans-serif; }
+  .sb-admin-head { background: var(--maroon-deep, #4A0D18); color: var(--ivory, #FAF6EF); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sb-admin-head h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold-bright, #D4AF37); margin: 0; }
+  .sb-admin-body { padding: 24px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+  @media (max-width: 780px) { .sb-admin-body { grid-template-columns: 1fr; } }
+  .sb-admin-card { background: #fff; border: 1px solid rgba(110,20,35,.14); border-radius: 16px; padding: 18px; }
+  .sb-admin-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 14px; color: var(--maroon, #6E1423); }
+  .sb-field { margin-bottom: 12px; }
+  .sb-field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft, #4A2C25); margin-bottom: 4px; }
+  .sb-field input, .sb-field select { width: 100%; padding: 10px 12px; border: 1.5px solid rgba(110,20,35,.2); border-radius: 10px; font-size: 14px; background: #fff; }
+  .sb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sb-admin-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .sb-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(110,20,35,.12); border-radius: 10px; background: var(--ivory, #FAF6EF); }
+  .sb-item img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #eee; flex-shrink: 0; }
+  .sb-item-info { flex: 1; min-width: 0; }
+  .sb-item-title { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-item-sub { font-size: 11px; color: var(--ink-soft, #4A2C25); }
+  .sb-item-actions { display: flex; gap: 6px; }
+  .sb-mini-btn { padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; border: 1px solid rgba(110,20,35,.25); background: #fff; cursor: pointer; }
+  .sb-mini-btn:hover { background: var(--maroon, #6E1423); color: #fff; }
+  .sb-admin-foot { padding: 14px 24px; background: var(--cream, #F3ECDF); border-top: 1px solid rgba(110,20,35,.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+</style>
 
-      var els = {
-        grid: document.getElementById('product-grid'),
-        pills: document.getElementById('filter-pills'),
-        collections: document.getElementById('collections-grid'),
-        footerCats: document.getElementById('footer-cats'),
-        count: document.getElementById('result-count'),
-        search: document.getElementById('search-input'),
-        sort: document.getElementById('sort-select'),
-        statProducts: document.getElementById('stat-products'),
-        statCats: document.getElementById('stat-cats'),
-        overlay: document.getElementById('modal-overlay'),
-        close: document.getElementById('modal-close'),
-        mImg: document.getElementById('modal-img'),
-        mCat: document.getElementById('modal-cat'),
-        mTitle: document.getElementById('modal-title'),
-        mPrice: document.getElementById('modal-price'),
-        mWa: document.getElementById('modal-wa')
+<script>
+(function () {
+  'use strict';
+
+  // CHANGE THIS PIN TO WHATEVER SECRET CODE YOU WANT
+  var OWNER_PIN = '2026';
+  var STORAGE_KEY = 'shaadibox_owner_catalog_v1';
+
+  // Load saved owner edits before the main site boots
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length) window.CATALOG = parsed;
+    }
+  } catch (e) {}
+
+  var unlocked = false;
+  var editingId = null;
+
+  function saveCatalogAndReload() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(window.CATALOG));
+      sessionStorage.setItem('sb_reopen_admin', '1');
+      window.location.reload();
+    } catch (err) {
+      alert('Storage full! Try using smaller image files or local image paths like images/photo.jpg.');
+    }
+  }
+
+  function getUniqueCategories() {
+    var set = new Set();
+    (window.CATALOG || []).forEach(function (p) {
+      (p.categories || []).forEach(function (c) { if (c) set.add(c); });
+    });
+    return Array.from(set).sort();
+  }
+
+  function compressImage(file, callback) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var img = new Image();
+      img.onload = function () {
+        var canvas = document.createElement('canvas');
+        var max = 700;
+        var w = img.width, h = img.height;
+        if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+        else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.82));
       };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
 
-      function getCategories() {
-        var map = {};
-        CATALOG.forEach(function (item) {
-          var c = item.category || 'Wedding Essentials';
-          if (!map[c]) map[c] = { name: c, count: 0, image: item.image };
-          map[c].count++;
-        });
-        return Object.keys(map).map(function (k) { return map[k]; });
-      }
-
-      function buildPills(cats) {
-        var html = '<button class="pill active" data-cat="All">All (' + CATALOG.length + ')</button>';
-        cats.forEach(function (c) {
-          html += '<button class="pill" data-cat="' + c.name.replace(/"/g, '&quot;') + '">' + c.name + ' (' + c.count + ')</button>';
-        });
-        els.pills.innerHTML = html;
-      }
-
-      function renderCollections(cats) {
-        els.collections.innerHTML = cats.slice(0, 8).map(function (c) {
-          return '<div class="col-card" data-cat="' + c.name.replace(/"/g, '&quot;') + '">' +
-            '<img src="' + c.image + '" alt="' + c.name.replace(/"/g, '&quot;') + '" loading="lazy">' +
-            '<div class="col-overlay"><h3>' + c.name + '</h3><span>' + c.count + ' pieces</span></div>' +
-          '</div>';
-        }).join('');
-      }
-
-      function renderFooterCats(cats) {
-        els.footerCats.innerHTML = cats.slice(0, 10).map(function (c) {
-          return '<li><a href="#shop" data-cat="' + c.name.replace(/"/g, '&quot;') + '">' + c.name + '</a></li>';
-        }).join('');
-      }
-
-      function waLink(item) {
-        var msg = 'Hi ShaadiBox! I would like to order: ' + item.title + ' (' + fmt.format(item.price || 0) + ')';
-        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
-      }
-
-      function openModal(item) {
-        els.mImg.src = item.image;
-        els.mImg.alt = item.title;
-        els.mCat.textContent = item.category || 'Wedding Essentials';
-        els.mTitle.textContent = item.title;
-        els.mPrice.textContent = fmt.format(item.price || 0);
-        els.mWa.href = waLink(item);
-        els.overlay.classList.add('open');
-      }
-
-      function closeModal() {
-        els.overlay.classList.remove('open');
-      }
-
-      function renderGrid() {
-        var list = CATALOG.filter(function (item) {
-          var matchCat = state.cat === 'All' || item.category === state.cat;
-          var matchQ = !state.q || (item.title + ' ' + (item.category || '')).toLowerCase().indexOf(state.q) !== -1;
-          return matchCat && matchQ;
-        });
-
-        if (state.sort === 'price-asc') list.sort(function (a, b) { return (a.price || 0) - (b.price || 0); });
-        if (state.sort === 'price-desc') list.sort(function (a, b) { return (b.price || 0) - (a.price || 0); });
-        if (state.sort === 'name-asc') list.sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
-
-        els.count.textContent = 'Showing ' + list.length + ' of ' + CATALOG.length + ' handcrafted pieces';
-
-        els.grid.innerHTML = list.map(function (item, idx) {
-          return '<article class="product-card" data-idx="' + CATALOG.indexOf(item) + '">' +
-            '<div class="product-thumb"><img src="' + item.image + '" alt="' + item.title.replace(/"/g, '&quot;') + '" loading="lazy"></div>' +
-            '<div class="product-body">' +
-              '<span class="product-cat">' + (item.category || 'Essentials') + '</span>' +
-              '<h3 class="product-title">' + item.title + '</h3>' +
-              '<div class="product-footer">' +
-                '<span class="product-price">' + fmt.format(item.price || 0) + '</span>' +
-                '<a href="' + waLink(item) + '" target="_blank" rel="noopener" class="btn btn-maroon" style="padding:7px 13px;font-size:0.76rem;">Order</a>' +
-              '</div>' +
+  function buildAdminUI() {
+    var overlay = document.createElement('div');
+    overlay.className = 'sb-admin-overlay';
+    overlay.id = 'sb-admin-overlay';
+    overlay.innerHTML =
+      '<div class="sb-admin-box" role="dialog" aria-label="Owner Studio">' +
+        '<div class="sb-admin-head">' +
+          '<h2>✦ ShaadiBox Owner Studio</h2>' +
+          '<button type="button" class="btn btn-sm btn-gold" id="sb-admin-close">Close</button>' +
+        '</div>' +
+        '<div class="sb-admin-body">' +
+          '<form class="sb-admin-card" id="sb-product-form">' +
+            '<h3 id="sb-form-title">Add New Product</h3>' +
+            '<div class="sb-field"><label>Product Name *</label><input type="text" id="sb-name" required placeholder="e.g. Royal Haldi Platter HP09"></div>' +
+            '<div class="sb-row">' +
+              '<div class="sb-field"><label>Selling Price (₹) *</label><input type="number" id="sb-price" required min="1" placeholder="1499"></div>' +
+              '<div class="sb-field"><label>Regular Price (₹)</label><input type="number" id="sb-regular" min="1" placeholder="1799"></div>' +
             '</div>' +
-          '</article>';
-        }).join('');
-      }
+            '<div class="sb-row">' +
+              '<div class="sb-field"><label>Existing Category</label><select id="sb-cat-select"></select></div>' +
+              '<div class="sb-field"><label>Or New Category</label><input type="text" id="sb-cat-new" placeholder="e.g. Bridal Kaleera"></div>' +
+            '</div>' +
+            '<div class="sb-field"><label>Image Path (in images/ folder)</label><input type="text" id="sb-img-path" placeholder="images/1000143465.jpg"></div>' +
+            '<div class="sb-field"><label>Or Upload Photo Directly</label><input type="file" id="sb-img-file" accept="image/*"></div>' +
+            '<div class="sb-field"><label><input type="checkbox" id="sb-stock" checked style="width:auto;margin-right:6px;"> In Stock &amp; Available</label></div>' +
+            '<div style="display:flex;gap:10px;margin-top:14px;">' +
+              '<button type="submit" class="btn btn-solid btn-sm" style="flex:1;justify-content:center;" id="sb-save-btn">Save Product</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" id="sb-cancel-edit" style="display:none;">Cancel</button>' +
+            '</div>' +
+          '</form>' +
+          '<div class="sb-admin-card">' +
+            '<h3>Manage Catalog (<span id="sb-total-count">0</span>)</h3>' +
+            '<div class="sb-field"><input type="search" id="sb-admin-search" placeholder="Search inventory to edit or toggle stock..."></div>' +
+            '<div class="sb-admin-list" id="sb-admin-list"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sb-admin-foot">' +
+          '<span style="font-size:12px;color:var(--ink-soft);">Tip: Export a fresh index.html anytime to make your changes permanent on disk.</span>' +
+          '<div style="display:flex;gap:10px;">' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="sb-reset-default">Reset to Original</button>' +
+            '<button type="button" class="btn btn-gold btn-sm" id="sb-export-html">Download Updated index.html</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
 
-      function selectCategory(cat) {
-        state.cat = cat;
-        Array.prototype.forEach.call(els.pills.querySelectorAll('.pill'), function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
-        });
-        renderGrid();
-      }
+    populateCategoryDropdown();
+    renderAdminList('');
 
-      function bindEvents() {
-        els.pills.addEventListener('click', function (e) {
-          var btn = e.target.closest('.pill');
-          if (btn) selectCategory(btn.getAttribute('data-cat'));
-        });
+    document.getElementById('sb-admin-close').addEventListener('click', function () {
+      overlay.classList.remove('open');
+    });
 
-        els.collections.addEventListener('click', function (e) {
-          var card = e.target.closest('.col-card');
-          if (card) {
-            selectCategory(card.getAttribute('data-cat'));
-            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('sb-admin-search').addEventListener('input', function (e) {
+      renderAdminList(e.target.value.trim().toLowerCase());
+    });
+
+    document.getElementById('sb-cancel-edit').addEventListener('click', resetForm);
+
+    document.getElementById('sb-product-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('sb-name').value.trim();
+      var price = Number(document.getElementById('sb-price').value) || 0;
+      var regular = Number(document.getElementById('sb-regular').value) || price;
+      var selCat = document.getElementById('sb-cat-select').value;
+      var newCat = document.getElementById('sb-cat-new').value.trim();
+      var finalCat = newCat || selCat || 'Featured';
+      var pathVal = document.getElementById('sb-img-path').value.trim();
+      var fileInput = document.getElementById('sb-img-file');
+      var inStock = document.getElementById('sb-stock').checked;
+
+      function finalizeSave(imgSrc) {
+        var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        if (editingId !== null) {
+          var item = window.CATALOG.find(function (x) { return x.id === editingId; });
+          if (item) {
+            item.name = name;
+            item.price = price;
+            item.regular = regular;
+            item.categories = [finalCat];
+            item.inStock = inStock;
+            if (imgSrc) item.images = [{ file: imgSrc, src: imgSrc, alt: name }];
           }
-        });
-
-        els.footerCats.addEventListener('click', function (e) {
-          var link = e.target.closest('a[data-cat]');
-          if (link) selectCategory(link.getAttribute('data-cat'));
-        });
-
-        els.search.addEventListener('input', function (e) {
-          state.q = e.target.value.trim().toLowerCase();
-          renderGrid();
-        });
-
-        els.sort.addEventListener('change', function (e) {
-          state.sort = e.target.value;
-          renderGrid();
-        });
-
-        els.grid.addEventListener('click', function (e) {
-          if (e.target.closest('a')) return;
-          var card = e.target.closest('.product-card');
-          if (card) {
-            var item = CATALOG[parseInt(card.getAttribute('data-idx'), 10)];
-            if (item) openModal(item);
-          }
-        });
-
-        els.close.addEventListener('click', closeModal);
-        els.overlay.addEventListener('click', function (e) { if (e.target === els.overlay) closeModal(); });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && els.overlay.classList.contains('open')) closeModal();
-        });
-      }
-
-      function init() {
-        if (!CATALOG.length) {
-          els.count.textContent = 'Catalogue data missing — please refresh the page.';
-          return;
+        } else {
+          var newProduct = {
+            id: Date.now(),
+            name: name,
+            slug: slug,
+            url: 'https://shaadibox.in/' + slug + '/',
+            price: price,
+            regular: regular,
+            inStock: inStock,
+            categories: [finalCat],
+            images: [{ file: imgSrc || 'images/1000143465.jpg', src: imgSrc || 'images/1000143465.jpg', alt: name }]
+          };
+          window.CATALOG.unshift(newProduct);
         }
-        els.statProducts.textContent = CATALOG.length + '+';
-        var cats = getCategories();
-        els.statCats.textContent = cats.length + '+';
-        buildPills(cats);
-        renderCollections(cats);
-        renderFooterCats(cats);
-        bindEvents();
-        renderGrid();
+        saveCatalogAndReload();
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], function (dataUrl) {
+          finalizeSave(dataUrl);
+        });
       } else {
-        init();
+        finalizeSave(pathVal);
       }
-    })();
-  </script>
+    });
+
+    document.getElementById('sb-reset-default').addEventListener('click', function () {
+      if (confirm('Reset catalog back to the original 98 products?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.setItem('sb_reopen_admin', '1');
+        window.location.reload();
+      }
+    });
+
+    document.getElementById('sb-export-html').addEventListener('click', exportPermanentHTML);
+  }
+
+  function populateCategoryDropdown() {
+    var sel = document.getElementById('sb-cat-select');
+    if (!sel) return;
+    var cats = getUniqueCategories();
+    sel.innerHTML = cats.map(function (c) {
+      return '<option value="' + c.replace(/"/g, '&quot;') + '">' + c + '</option>';
+    }).join('');
+  }
+
+  function resetForm() {
+    editingId = null;
+    document.getElementById('sb-form-title').textContent = 'Add New Product';
+    document.getElementById('sb-save-btn').textContent = 'Save Product';
+    document.getElementById('sb-cancel-edit').style.display = 'none';
+    document.getElementById('sb-product-form').reset();
+  }
+
+  function renderAdminList(query) {
+    var listEl = document.getElementById('sb-admin-list');
+    var countEl = document.getElementById('sb-total-count');
+    if (!listEl) return;
+    countEl.textContent = window.CATALOG.length;
+
+    var filtered = window.CATALOG.filter(function (p) {
+      if (!query) return true;
+      return (p.name + ' ' + (p.categories || []).join(' ')).toLowerCase().indexOf(query) !== -1;
+    });
+
+    listEl.innerHTML = filtered.map(function (p) {
+      var img = (p.images && p.images[0]) ? p.images[0].src : '';
+      var cat = (p.categories && p.categories[0]) ? p.categories[0] : 'Uncategorized';
+      return '<div class="sb-item" data-id="' + p.id + '">' +
+        '<img src="' + img + '" alt="">' +
+        '<div class="sb-item-info">' +
+          '<div class="sb-item-title">' + p.name + '</div>' +
+          '<div class="sb-item-sub">₹' + p.price + ' • ' + cat + ' • ' + (p.inStock ? 'In Stock' : 'Sold Out') + '</div>' +
+        '</div>' +
+        '<div class="sb-item-actions">' +
+          '<button type="button" class="sb-mini-btn" data-act="toggle">' + (p.inStock ? 'Mark Sold' : 'Restock') + '</button>' +
+          '<button type="button" class="sb-mini-btn" data-act="edit">Edit</button>' +
+          '<button type="button" class="sb-mini-btn" data-act="del">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(listEl.querySelectorAll('.sb-mini-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = Number(btn.closest('.sb-item').getAttribute('data-id'));
+        var act = btn.getAttribute('data-act');
+        var prod = window.CATALOG.find(function (x) { return x.id === id; });
+        if (!prod) return;
+
+        if (act === 'toggle') {
+          prod.inStock = !prod.inStock;
+          saveCatalogAndReload();
+        } else if (act === 'edit') {
+          editingId = prod.id;
+          document.getElementById('sb-form-title').textContent = 'Edit Product';
+          document.getElementById('sb-save-btn').textContent = 'Update Product';
+          document.getElementById('sb-cancel-edit').style.display = 'inline-flex';
+          document.getElementById('sb-name').value = prod.name;
+          document.getElementById('sb-price').value = prod.price;
+          document.getElementById('sb-regular').value = prod.regular || prod.price;
+          document.getElementById('sb-cat-select').value = (prod.categories && prod.categories[0]) || '';
+          document.getElementById('sb-img-path').value = (prod.images && prod.images[0]) ? prod.images[0].src : '';
+          document.getElementById('sb-stock').checked = !!prod.inStock;
+        } else if (act === 'del') {
+          if (confirm('Remove "' + prod.name + '" from the catalog?')) {
+            window.CATALOG = window.CATALOG.filter(function (x) { return x.id !== id; });
+            saveCatalogAndReload();
+          }
+        }
+      });
+    });
+  }
+
+  function exportPermanentHTML() {
+    var clone = document.documentElement.cloneNode(true);
+    var adminModal = clone.querySelector('#sb-admin-overlay');
+    if (adminModal) adminModal.remove();
+    ['product-grid', 'filter-pills', 'collections-grid', 'footer-cats'].forEach(function (id) {
+      var el = clone.querySelector('#' + id);
+      if (el) el.innerHTML = '';
+    });
+    Array.prototype.forEach.call(clone.querySelectorAll('.reveal.in'), function (el) {
+      el.classList.remove('in');
+    });
+    var scripts = clone.querySelectorAll('script');
+    for (var i = 0; i < scripts.length; i++) {
+      if (scripts[i].textContent.indexOf('window.CATALOG=') !== -1) {
+        scripts[i].textContent = 'window.CATALOG=' + JSON.stringify(window.CATALOG) + '\n;';
+        break;
+      }
+    }
+    var htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+  }
+
+  function requestOwnerAccess() {
+    var overlay = document.getElementById('sb-admin-overlay');
+    if (!overlay) buildAdminUI();
+    if (!unlocked) {
+      var pin = prompt('Enter Owner Access PIN:');
+      if (pin !== OWNER_PIN) {
+        if (pin !== null) alert('Invalid PIN.');
+        return;
+      }
+      unlocked = true;
+    }
+    document.getElementById('sb-admin-overlay').classList.add('open');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (sessionStorage.getItem('sb_reopen_admin') === '1') {
+      sessionStorage.removeItem('sb_reopen_admin');
+      unlocked = true;
+      buildAdminUI();
+      document.getElementById('sb-admin-overlay').classList.add('open');
+    }
+
+    // Secret Trigger 1: Keyboard Shortcut (Ctrl + Shift + A)
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        requestOwnerAccess();
+      }
+    });
+
+    // Secret Trigger 2: Click the footer copyright text 5 times rapidly (works on mobile!)
+    var footerBottom = document.querySelector('.footer-bottom');
+    if (footerBottom) {
+      var clicks = 0, timer = null;
+      footerBottom.addEventListener('click', function () {
+        clicks++;
+        clearTimeout(timer);
+        if (clicks >= 5) {
+          clicks = 0;
+          requestOwnerAccess();
+        } else {
+          timer = setTimeout(function () { clicks = 0; }, 1200);
+        }
+      });
+    }
+  });
+})();
+</script>
+<!-- ================= END SECRET OWNER STUDIO ================= -->
+
+<script>
+(function () {
+  'use strict';
+
+  var CATALOG = Array.isArray(window.CATALOG) ? window.CATALOG : [];
+  var WA_NUMBER = '9262905197';
+  var fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+  var state = { q: '', cat: 'All', sort: 'featured' };
+
+  var els = {
+    grid: document.getElementById('product-grid'),
+    pills: document.getElementById('filter-pills'),
+    search: document.getElementById('search-input'),
+    sort: document.getElementById('sort-select'),
+    count: document.getElementById('results-count'),
+    statProducts: document.getElementById('stat-products'),
+    statCats: document.getElementById('stat-cats'),
+    collectionsGrid: document.getElementById('collections-grid'),
+    footerCats: document.getElementById('footer-cats'),
+    overlay: document.getElementById('modal-overlay'),
+    close: document.getElementById('modal-close'),
+    mainImg: document.getElementById('modal-main-img'),
+    thumbs: document.getElementById('modal-thumbs'),
+    mCat: document.getElementById('modal-cat'),
+    mName: document.getElementById('modal-name'),
+    mPrice: document.getElementById('modal-price'),
+    mWa: document.getElementById('modal-wa'),
+    mLink: document.getElementById('modal-link')
+  };
+
+  var WA_SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function waLink(p) {
+    var text = "Hi! I'm interested in: " + p.name + ' (' + fmt.format(p.price) + ') ' + p.url;
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+  }
+
+  function discountPct(p) {
+    return (p.regular && p.regular > p.price) ? Math.round((1 - p.price / p.regular) * 100) : 0;
+  }
+
+  function getCategories() {
+    var map = new Map();
+    CATALOG.forEach(function (p) {
+      (p.categories || []).forEach(function (c) { map.set(c, (map.get(c) || 0) + 1); });
+    });
+    return Array.from(map.entries()).sort(function (a, b) { return b[1] - a[1]; });
+  }
+
+  function buildPills(cats) {
+    var html = '<button type="button" class="pill active" data-cat="All">All <span class="cnt">' + CATALOG.length + '</span></button>';
+    cats.forEach(function (c) {
+      html += '<button type="button" class="pill" data-cat="' + escHtml(c[0]) + '">' + escHtml(c[0]) + ' <span class="cnt">' + c[1] + '</span></button>';
+    });
+    els.pills.innerHTML = html;
+  }
+
+  function matches(p) {
+    if (state.cat !== 'All' && (p.categories || []).indexOf(state.cat) === -1) return false;
+    if (state.q) {
+      var q = state.q.toLowerCase();
+      var hay = (p.name + ' ' + p.slug + ' ' + (p.categories || []).join(' ')).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function sortList(list) {
+    var arr = list.slice();
+    if (state.sort === 'price-asc') arr.sort(function (a, b) { return a.price - b.price; });
+    else if (state.sort === 'price-desc') arr.sort(function (a, b) { return b.price - a.price; });
+    else if (state.sort === 'name') arr.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    else if (state.sort === 'discount') arr.sort(function (a, b) { return discountPct(b) - discountPct(a); });
+    return arr;
+  }
+
+  function cardHTML(p) {
+    var imgs = p.images || [];
+    var primary = imgs[0] ? imgs[0].src : '';
+    var alt = imgs[1] ? imgs[1].src : '';
+    var off = discountPct(p);
+    var badges = '';
+    if (off) badges += '<span class="badge badge-sale">-' + off + '%</span>';
+    if (!p.inStock) badges += '<span class="badge badge-out">Sold Out</span>';
+    var html = '<article class="card" data-id="' + p.id + '">' +
+      '<div class="card-media' + (alt ? ' has-alt' : '') + '">' +
+        (primary ? '<img class="primary" src="' + escHtml(primary) + '" alt="' + escHtml(p.name) + '" loading="lazy" onerror="this.classList.add(\'broken\')">' : '') +
+        (alt ? '<img class="alt" src="' + escHtml(alt) + '" alt="" loading="lazy" onerror="this.classList.add(\'broken\')">' : '') +
+        (badges ? '<div class="card-badges">' + badges + '</div>' : '') +
+        '<div class="quick-view"><button type="button">Quick View</button></div>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<p class="card-cat">' + escHtml((p.categories && p.categories[0]) || '') + '</p>' +
+        '<h3 class="card-name">' + escHtml(p.name) + '</h3>' +
+        '<div class="card-price">' +
+          '<span class="price">' + fmt.format(p.price) + '</span>' +
+          (off ? '<span class="price regular">' + fmt.format(p.regular) + '</span>' : '') +
+          '<a class="wa-mini" href="' + waLink(p) + '" target="_blank" rel="noopener" aria-label="Order on WhatsApp">' + WA_SVG + '</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+    return html;
+  }
+
+  function renderGrid() {
+    var sorted = sortList(CATALOG.filter(matches));
+    if (!sorted.length) {
+      els.grid.innerHTML = '<div class="empty-state"><h3>No pieces match</h3><p>Try a different filter or search term.</p><button type="button" class="btn btn-solid" id="reset-filters">Reset Filters</button></div>';
+      var reset = document.getElementById('reset-filters');
+      if (reset) reset.addEventListener('click', resetFilters);
+    } else {
+      els.grid.innerHTML = sorted.map(cardHTML).join('');
+      var cards = els.grid.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].style.animationDelay = Math.min(i * 25, 400) + 'ms';
+      }
+    }
+    els.count.textContent = 'Showing ' + sorted.length + ' of ' + CATALOG.length + ' pieces';
+    bindCardListeners();
+  }
+
+  function resetFilters() {
+    state.q = ''; state.cat = 'All'; state.sort = 'featured';
+    els.search.value = ''; els.sort.value = 'featured';
+    var pills = els.pills.querySelectorAll('.pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', pills[i].getAttribute('data-cat') === 'All');
+    }
+    renderGrid();
+  }
+
+  function bindCardListeners() {
+    var cards = els.grid.querySelectorAll('.card');
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        var p = CATALOG.find(function (x) { return String(x.id) === card.getAttribute('data-id'); });
+        if (p) openModal(p);
+      });
+      var qv = card.querySelector('.quick-view button');
+      if (qv) qv.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var p = CATALOG.find(function (x) { return String(x.id) === card.getAttribute('data-id'); });
+        if (p) openModal(p);
+      });
+    });
+  }
+
+  function openModal(p) {
+    var imgs = p.images || [];
+    els.mainImg.src = imgs[0] ? imgs[0].src : '';
+    els.mainImg.alt = p.name;
+    els.thumbs.innerHTML = '';
+    imgs.forEach(function (im, idx) {
+      var t = document.createElement('img');
+      t.src = im.src;
+      t.alt = '';
+      if (idx === 0) t.className = 'active';
+      t.addEventListener('click', function () {
+        els.mainImg.src = im.src;
+        var all = els.thumbs.querySelectorAll('img');
+        for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+        t.classList.add('active');
+      });
+      els.thumbs.appendChild(t);
+    });
+    els.mCat.textContent = (p.categories || []).join(' • ');
+    els.mName.textContent = p.name;
+    var off = discountPct(p);
+    els.mPrice.innerHTML = '<span class="price">' + fmt.format(p.price) + '</span>' +
+      (off ? '<span class="price regular">' + fmt.format(p.regular) + '</span><span class="badge badge-sale">-' + off + '%</span>' : '') +
+      (!p.inStock ? '<span class="badge badge-out">Sold Out</span>' : '');
+    els.mWa.href = waLink(p);
+    els.mLink.href = p.url;
+    els.overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    els.close.focus();
+  }
+
+  function closeModal() {
+    els.overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function renderCollections(cats) {
+    var keys = ['Haldi Platters', 'Mehandi Tray', 'Engagement Ring Platter', 'Return Favours'];
+    els.collectionsGrid.innerHTML = keys.map(function (key) {
+      var p = null;
+      for (var i = 0; i < CATALOG.length; i++) {
+        var cand = CATALOG[i];
+        if ((cand.categories || []).indexOf(key) !== -1 && cand.images && cand.images.length) { p = cand; break; }
+      }
+      var count = 'pieces';
+      for (var j = 0; j < cats.length; j++) {
+        if (cats[j][0] === key) { count = cats[j][1] + ' pieces'; break; }
+      }
+      var style = p ? ' style="background-image:url(\'' + escHtml(p.images[0].src) + '\')"' : '';
+      return '<div class="col-card"' + style + ' data-cat="' + escHtml(key) + '" role="button" tabindex="0">' +
+        '<div class="col-card-content"><h3>' + escHtml(key) + '</h3><span class="cnt">' + count + '</span></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(els.collectionsGrid.querySelectorAll('.col-card'), function (card) {
+      card.addEventListener('click', function () { jumpToCategory(card.getAttribute('data-cat')); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpToCategory(card.getAttribute('data-cat')); }
+      });
+    });
+  }
+
+  function jumpToCategory(cat) {
+    var pills = els.pills.querySelectorAll('.pill');
+    for (var i = 0; i < pills.length; i++) {
+      if (pills[i].getAttribute('data-cat') === cat) { pills[i].click(); break; }
+    }
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function renderFooterCats(cats) {
+    els.footerCats.innerHTML = cats.slice(0, 8).map(function (c) {
+      return '<li><a href="#catalog" data-cat="' + escHtml(c[0]) + '">' + escHtml(c[0]) + '</a></li>';
+    }).join('');
+    Array.prototype.forEach.call(els.footerCats.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        jumpToCategory(a.getAttribute('data-cat'));
+      });
+    });
+  }
+
+  function observeReveal() {
+    var sections = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(sections, function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -60px 0px' });
+    Array.prototype.forEach.call(sections, function (el) { io.observe(el); });
+  }
+
+  function bindEvents() {
+    els.search.addEventListener('input', function (e) { state.q = e.target.value.trim(); renderGrid(); });
+    els.sort.addEventListener('change', function (e) { state.sort = e.target.value; renderGrid(); });
+    els.pills.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pill');
+      if (!btn) return;
+      state.cat = btn.getAttribute('data-cat');
+      var pills = els.pills.querySelectorAll('.pill');
+      for (var i = 0; i < pills.length; i++) pills[i].classList.toggle('active', pills[i] === btn);
+      renderGrid();
+    });
+    els.close.addEventListener('click', closeModal);
+    els.overlay.addEventListener('click', function (e) { if (e.target === els.overlay) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.overlay.classList.contains('open')) closeModal();
+    });
+  }
+
+  function init() {
+    if (!CATALOG.length) {
+      els.count.textContent = 'Catalogue data missing — please refresh the page.';
+      return;
+    }
+    els.statProducts.textContent = CATALOG.length + '+';
+    var cats = getCategories();
+    els.statCats.textContent = cats.length + '+';
+    buildPills(cats);
+    renderCollections(cats);
+    renderFooterCats(cats);
+    bindEvents();
+    renderGrid();
+    observeReveal();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<style id="shaadibox-mobile-fix">
+  /* 1. Stop horizontal overflow across the entire mobile viewport */
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  @media (max-width: 900px) {
+    /* 2. Keep the top maroon announcement banner contained */
+    .topbar, .announcement, .marquee, body > div:first-child {
+      max-width: 100vw !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    .topbar::-webkit-scrollbar,
+    .announcement::-webkit-scrollbar,
+    .marquee::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    /* 3. Wrap the navbar into 2 clean rows so it never stretches the screen */
+    header, nav, .navbar, .nav-inner, .header-inner, header > div, nav > div {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      padding: 10px 14px !important;
+      gap: 8px !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Put COLLECTIONS | SHOP ALL | WHY US | CONTACT neatly on a second row */
+    nav ul, .nav-links, .nav-menu, header nav {
+      order: 3 !important;
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-around !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 8px 0 2px 0 !important;
+      margin: 4px 0 0 0 !important;
+      border-top: 1px solid rgba(0, 0, 0, 0.07) !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+    }
+
+    nav ul a, .nav-links a, header nav a {
+      font-size: 0.72rem !important;
+      letter-spacing: 0.08em !important;
+      white-space: nowrap !important;
+    }
+
+    /* 4. Stack the Hero section into a single column so photos never cover text */
+    .hero, .hero-inner, .hero-grid, .hero-container, section.hero > div {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-template-columns: 1fr !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      padding: 24px 18px 32px 18px !important;
+      gap: 24px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+
+    .hero-copy, .hero-content, .hero-text, .hero-left {
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    .hero h1, h1 {
+      font-size: clamp(2.1rem, 8.5vw, 2.75rem) !important;
+      line-height: 1.12 !important;
+      margin-bottom: 14px !important;
+    }
+
+    .hero p {
+      font-size: 0.95rem !important;
+      line-height: 1.6 !important;
+      max-width: 100% !important;
+    }
+
+    /* Hero CTA Buttons side-by-side */
+    .hero-actions, .hero-btns, .hero-cta {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      width: 100% !important;
+      margin-top: 18px !important;
+    }
+
+    .hero-actions a, .hero-actions button,
+    .hero-btns a, .hero-btns button {
+      flex: 1 1 auto !important;
+      text-align: center !important;
+      justify-content: center !important;
+      padding: 12px 16px !important;
+      font-size: 0.88rem !important;
+    }
+
+    /* Hero Stats (98+ Pieces | 23+ Collections | 1-tap) in a 3-column row */
+    .hero-stats, .stats, .stat-row {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 10px !important;
+      width: 100% !important;
+      margin-top: 24px !important;
+      padding-top: 16px !important;
+    }
+
+    /* 5. Contain and center the Hero Collage below the text */
+    .hero-visual, .hero-collage, .collage, .hero-media, .hero-right {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 340px !important;
+      height: 360px !important;
+      margin: 8px auto 0 auto !important;
+      transform: scale(0.88) !important;
+      transform-origin: top center !important;
+      z-index: 1 !important;
+    }
+
+    /* 6. Curated Collections & Product Grid (2 clean columns on mobile) */
+    #collections-grid, .collections-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      padding: 0 4px !important;
+    }
+
+    /* Horizontal swipeable category pills */
+    #filter-pills, .filter-pills, .pills {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 8px !important;
+      padding-bottom: 8px !important;
+      max-width: 100% !important;
+      scrollbar-width: none !important;
+    }
+    #filter-pills::-webkit-scrollbar {
+      display: none !important;
+    }
+    #filter-pills button, .filter-pills button {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+    }
+
+    /* Search & Sort controls stacked cleanly */
+    .toolbar, .shop-toolbar, .catalog-controls, .controls {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+
+    #product-grid, .product-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      width: 100% !important;
+    }
+
+    /* Product cards compact padding for mobile screens */
+    #product-grid article, #product-grid .card, .product-card {
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* Modal fit on mobile screens */
+    .modal, .modal-card, .modal-content {
+      width: 94vw !important;
+      max-width: 94vw !important;
+      max-height: 88vh !important;
+      overflow-y: auto !important;
+      margin: auto !important;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #product-grid, .product-grid,
+    #collections-grid, .collections-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .hero-visual, .hero-collage, .collage, .hero-media, .hero-right {
+      transform: scale(0.78) !important;
+      height: 320px !important;
+    }
+  }
+</style>
 </body>
 </html>
