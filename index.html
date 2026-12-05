@@ -1743,6 +1743,33 @@ footer { background: var(--maroon-deep); color: var(--ivory); padding: 60px 0 24
       z-index: 1 !important;
     }
 
+    /* Fix hero frames on mobile - make them horizontal scrollable */
+    .hero-visual .frame,
+    .hero-collage .frame,
+    .collage .frame {
+      position: relative !important;
+      display: inline-block !important;
+      width: 220px !important;
+      height: 280px !important;
+      margin: 0 8px !important;
+      transform: none !important;
+      vertical-align: top !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    .hero-visual {
+      white-space: nowrap !important;
+      overflow-x: auto !important;
+      padding: 0 16px 16px !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+    }
+    .hero-visual::-webkit-scrollbar {
+      display: none !important;
+    }
+    .hero-visual .frame:first-child { margin-left: 0 !important; }
+    .hero-visual .frame:last-child { margin-right: 0 !important; }
+    .hero-visual .frame img { border-radius: var(--radius) !important; }
+
     /* 6. Curated Collections & Product Grid (2 clean columns on mobile) */
     #collections-grid, .collections-grid {
       display: grid !important;
